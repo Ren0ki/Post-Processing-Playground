@@ -22,15 +22,9 @@
 #include "LoadTexture.h"   
 
 #include "Common.h"
+#include "Structs.h"
 
 using namespace std;
-
-//STRUCTS
-struct SceneUniforms
-{
-    glm::mat4 PV;	
-    glm::vec4 eye_w = glm::vec4(0.0f, 0.0f, 3.0f, 1.0f);	
-} SceneData;
 
 //UNIFORM BUFFER
 namespace UboBinding
