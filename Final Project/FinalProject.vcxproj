@@ -182,6 +182,7 @@ xcopy /Y "$(ProjectDir)assets\*" "$(ProjectDir)dist\assets\"</Command>
     <ClInclude Include="InitShader.h" />
     <ClInclude Include="LoadMesh.h" />
     <ClInclude Include="LoadTexture.h" />
+    <ClInclude Include="Namespaces.h" />
     <ClInclude Include="Structs.h" />
   </ItemGroup>
   <ItemGroup>
