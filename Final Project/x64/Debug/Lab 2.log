@@ -1,0 +1,30 @@
+﻿  Lab2.cpp
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(30,34): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(30,40): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(30,46): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(316,21): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(319,19): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(322,19): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(325,20): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(432,14): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(433,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(446,39): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(447,23): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(454,18): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(455,36): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(461,34): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 2\Lab2.cpp(461,25): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+  Lab 2.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\Lab 2.exe
+  C:\Users\conta\Downloads\CGT52000\x64\Debug\Lab 2.exe
+  1 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\Lab 2\shaders\lab2_fs.glsl
+  C:\Users\conta\Downloads\CGT52000\Lab 2\shaders\lab2_vs.glsl
+  2 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\lib\assimp-vc143-mt.dll
+  C:\Users\conta\Downloads\CGT52000\lib\FreeImage.dll
+  C:\Users\conta\Downloads\CGT52000\lib\glew32.dll
+  C:\Users\conta\Downloads\CGT52000\lib\glfw3.dll
+  4 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\Lab 2\assets\Amago0.obj
+  C:\Users\conta\Downloads\CGT52000\Lab 2\assets\AmagoT.bmp
+  2 File(s) copied

@@ -1,0 +1,62 @@
+﻿C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(550,5): warning MSB8028: The intermediate directory (x64\Debug\) contains files shared from another project (Lab 2.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  imgui_impl_glfw.cpp
+  imgui_impl_opengl3.cpp
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
+  DebugCallback.cpp
+C:\Users\conta\Downloads\CGT52000\Lab 3\DebugCallback.cpp(106,5): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\DebugCallback.cpp(119,5): warning C4267: 'argument': conversion from 'size_t' to 'DWORD', possible loss of data
+  InitShader.cpp
+  Lab3.cpp
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(30,34): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(30,40): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(30,46): warning C4305: 'initializing': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(377,21): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(380,19): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(383,19): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(386,20): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(391,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(394,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(397,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(400,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(403,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(406,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(411,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(414,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(417,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(420,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(423,18): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(426,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(429,22): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(432,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(453,23): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(456,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(565,14): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(566,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(579,39): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(580,23): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(587,18): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(588,36): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(594,34): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Lab 3\Lab3.cpp(594,25): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+  LoadMesh.cpp
+C:\Users\conta\Downloads\CGT52000\Lab 3\LoadMesh.cpp(178,34): warning C4018: '<': signed/unsigned mismatch
+  LoadTexture.cpp
+  Generating Code...
+  Lab 3.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\Lab 3.exe
+  C:\Users\conta\Downloads\CGT52000\x64\Debug\Lab 3.exe
+  1 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\Lab 3\shaders\lab3_fs.glsl
+  C:\Users\conta\Downloads\CGT52000\Lab 3\shaders\lab3_vs.glsl
+  2 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\lib\assimp-vc143-mt.dll
+  C:\Users\conta\Downloads\CGT52000\lib\FreeImage.dll
+  C:\Users\conta\Downloads\CGT52000\lib\glew32.dll
+  C:\Users\conta\Downloads\CGT52000\lib\glfw3.dll
+  4 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\Lab 3\assets\Amago0.obj
+  C:\Users\conta\Downloads\CGT52000\Lab 3\assets\AmagoT.bmp
+  2 File(s) copied

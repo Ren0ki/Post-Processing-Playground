@@ -1,0 +1,4 @@
+Vendor: Intel
+Renderer: Intel(R) Arc(TM) Graphics
+Version: 4.6.0 - Build 32.0.101.8860
+GLSL Version: 4.60 - Build 32.0.101.8860
