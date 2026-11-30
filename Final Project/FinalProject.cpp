@@ -1,5 +1,3 @@
-#include <windows.h>
-
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
@@ -24,141 +22,156 @@
 #include "Common.h"
 #include "Structs.h"
 #include "Namespaces.h"
+#include "Gui.h"
 
 using namespace std;
 
-//Draw the ImGui user interface
+//====================MAIN GUI====================//
+
+void perms()
+{
+    ImGui::Begin("Permissions");
+
+    //AUTO ROTATE
+    ImGui::Text("Rotation");
+
+    //try ptr
+    if (ImGui::Checkbox("Auto", &auto_rotate))
+    {
+        if (!autoFlag)
+        {
+            autoFlag = 1;
+        }
+        else
+        {
+            autoFlag = 0;
+        }
+    }
+
+    ImGui::SameLine();
+
+    //RESET ANGLE
+    if (ImGui::RadioButton("Reset", FALSE))
+    {
+        angle = 0;
+    }
+    ImGui::Text(" ");
+
+    //RESTORE DEFAULT
+    if (ImGui::RadioButton("Restore Default", FALSE))
+    {
+        xCamPos_var = 0.0f;
+        yCamPos_var = 0.0f;
+        zCamPos_var = 0.0f;
+        angle = 0.0f;
+        xPos_var = 0.001f;
+        yPos_var = 0.001f;
+        zPos_var = 0.001f;
+        scale = 1.0f;
+    }
+    ImGui::End();
+}
+
+//====================POSITIONING====================//
+
+void positioning()
+{
+    ImGui::Begin("Positioning");
+
+    //ROTATION
+    ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
+    ImGui::SliderFloat("Scale", &scale, -10.0f, +10.0f);
+
+    //TRANSLATION
+    ImGui::Text("Translation");
+    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+    ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
+    ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
+    ImGui::Text(" ");
+
+    //CAMERA
+    ImGui::Text("Camera");
+    ImGui::SliderFloat("X Pivot", &xCamPos_var, -10.0f, 10.0f);
+    ImGui::SliderFloat("Y Pivot", &yCamPos_var, -10.0f, 10.0f);
+    ImGui::SliderFloat("Z Pivot", &zCamPos_var, -10.0f, 10.0f);
+    ImGui::Text(" ");
+
+    //FOV
+    ImGui::Text("Field of View");
+    ImGui::SliderFloat("FOV", &fov, 0.0f, 180.0f);
+
+    ImGui::End();
+}
+
+//====================LIGHTING====================//
+
+
+void lighting()
+{
+    ImGui::Begin("Lighting");
+
+    //POINT LIGHT
+    ImGui::Text(" ");
+    ImGui::SliderFloat("Point Light Pos", &pointLightPos_var, 1.0f, 3.0f);
+
+    ImGui::Text(" ");
+    ImGui::Text("Shine");
+
+    ImGui::Text(" ");
+    ImGui::SliderFloat("Shininess", &specExp_var, 0.0f, 100.0f);
+
+    ImGui::End();
+}
+
+//====================EFFECTS====================//
+
+void effects()
+{
+    ImGui::Begin("Effects");
+
+    if (ImGui::RadioButton("Chromatic Aberration", FALSE))
+    {
+        pass_var = 1;
+        cout << pass_var << endl;
+    }
+    else if (ImGui::RadioButton("Motion Blur", FALSE))
+    {
+        pass_var = 2;
+    }
+    else if (ImGui::RadioButton("Depth of Field", FALSE))
+    {
+        pass_var = 3;
+    }
+    else if (ImGui::RadioButton("Noise", FALSE))
+    {
+        pass_var = 4;
+    }
+    else if (ImGui::RadioButton("Bloom", FALSE))
+    {
+        pass_var = 5;
+    }
+    else
+    {
+        pass_var = 0;
+    }
+
+    ImGui::End();
+}
+
 void draw_gui(GLFWwindow* window)
 {
-   //Begin ImGui Frame
-   ImGui_ImplOpenGL3_NewFrame();
-   ImGui_ImplGlfw_NewFrame();
-   ImGui::NewFrame();
+    //Begin ImGui Frame
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
 
-   //====================PERMISSIONS====================//
+    perms();
+    positioning();
+    lighting();
+    effects();
 
-   ImGui::Text("Permissions");
-   ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
-   ImGui::SliderFloat("Scale", &scale, -10.0f, +10.0f);
-
-   if (ImGui::RadioButton("Restore Default", FALSE))
-   {
-       xCamPos_var = 0.0f;
-       yCamPos_var = 0.0f;
-       zCamPos_var = 0.0f;
-       angle = 0.0f;
-       xPos_var = 0.001f;
-       yPos_var = 0.001f;
-       zPos_var = 0.001f;
-       scale = 1.0f;
-   }
-   ImGui::Text(" ");
-
-   //====================TRANSLATION AND ROTATION====================//
-
-   ImGui::Begin("Positioning");
-
-   ImGui::Text("Rotation");
-
-   if (ImGui::Checkbox("Auto", &auto_rotate))
-   {
-       if (!autoFlag)
-       {
-           autoFlag = 1;
-       }
-       else
-       {
-           autoFlag = 0;
-       }
-   }
-
-   ImGui::SameLine();
-
-   if (ImGui::RadioButton("Reset", FALSE))
-   {
-       angle = 0;
-   }
-   ImGui::Text(" ");
-
-   ImGui::Text("Translation");
-   ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
-   ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
-   ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
-   ImGui::Text(" ");
-
-   //====================CAMERA====================//
-   ImGui::Text("Camera");
-   ImGui::SliderFloat("X Pivot", &xCamPos_var, -10.0f, 10.0f);
-   ImGui::SliderFloat("Y Pivot", &yCamPos_var, -10.0f, 10.0f);
-   ImGui::SliderFloat("Z Pivot", &zCamPos_var, -10.0f, 10.0f);
-   ImGui::Text(" ");
-
-
-   //====================FIELD OF VIEW====================//
-   ImGui::Text("Field of View");
-   ImGui::SliderFloat("FOV", &fov, 0.0f, 180.0f);
-
-   ImGui::End();
-
-   //====================SHOW TEST====================//
-   static bool show_test = true;
-   if (show_test)
-   {
-       ImGui::ShowDemoWindow(&show_test);
-   }
-
-   //====================LIGHTING====================//
-   ImGui::Begin("Lighting");
-   if (ImGui::Button("Quit"))
-   {
-       glfwSetWindowShouldClose(window, GLFW_TRUE);
-   }
-
-   ImGui::Text(" ");
-   ImGui::SliderFloat("Point Light Pos", &pointLightPos_var, 1.0f, 3.0f);
-
-   ImGui::Text(" ");
-   ImGui::Text("Shine");
-
-   ImGui::Text(" ");
-   ImGui::SliderFloat("Shininess", &specExp_var, 0.0f, 100.0f);
-
-   ImGui::End();
-
-   //==================== EFFECTS ====================//
-
-   ImGui::Begin("Effects");
-
-   if (ImGui::RadioButton("Chromatic Aberration", FALSE))
-   {
-       pass_var = 1;
-       cout << pass_var << endl;
-   }
-   else if (ImGui::RadioButton("Motion Blur", FALSE))
-   {
-       pass_var = 2;
-   }
-   else if (ImGui::RadioButton("Depth of Field", FALSE))
-   {
-       pass_var = 3;
-   }
-   else if (ImGui::RadioButton("Noise", FALSE))
-   {
-       pass_var = 4;
-   }
-   else if (ImGui::RadioButton("Bloom", FALSE))
-   {
-       pass_var = 5;
-   }
-   else
-   {
-       pass_var = 0;
-   }
-
-   ImGui::End();
-
-   ImGui::Render();
-   ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
 //MOTION BLUR FBO
