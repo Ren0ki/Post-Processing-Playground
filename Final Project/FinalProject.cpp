@@ -92,6 +92,8 @@ void draw_gui(GLFWwindow* window)
     //NO MUSIC
     //ImGui::RadioButton("Disable Music", &scene::mode, 6);
 
+
+
     glUniform1i(UniformLocs::mode, scene::mode);
 
     ImGui::End();
@@ -441,13 +443,25 @@ int main(void)
             }
         }
 
+        //==================== POS LOOP ====================//
 
-        currPos = xPos_var;
-        deltaPos += (currPos - lastPos);
+        for (int i = 0; i < 1; i++)
+        {
+            currPos = xPos_var;
+        }
+
+        deltaPos = currPos - lastPos;
+
+        if (deltaPos < 0)
+        {
+            sign = false;
+        }
+        else
+        {
+            sign = true;
+        }
+
         lastPos = currPos;
-
-        //cout << deltaPos << endl;
-        //cout << currTime << endl;
 
         display(window);
         glfwPollEvents();

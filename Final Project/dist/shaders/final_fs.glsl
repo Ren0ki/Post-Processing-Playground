@@ -2,7 +2,6 @@
 
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
-uniform samplerCube skybox_tex;
 
 
 layout(location = 1) uniform float time;
@@ -29,9 +28,6 @@ in VertexData
    vec3 pw;      
    vec3 nw;  
 } inData;  
-
-in vec3 p;
-in vec3 n;
 
 //OUTS
 out vec4 fragColor;
@@ -121,9 +117,7 @@ void main(void)
 
 		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		vec4 cubeColor = texture(skybox_tex, normalize(p));
-
-		fragColor = amb + diff + spec + cubeColor;
+		fragColor = amb + diff + spec;
 	}
 
 	if(pass == 1)

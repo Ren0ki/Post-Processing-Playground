@@ -23,10 +23,6 @@ out VertexData
 	vec3 nw;
 } outData;
 
-
-out vec3 p;
-out vec3 n;
-
 const vec4 quad[4] = vec4[] (vec4(-1.0, 1.0, 0.0, 1.0), 
 							 vec4(-1.0, -1.0, 0.0, 1.0), 
 						     vec4( 1.0, 1.0, 0.0, 1.0), 
@@ -45,8 +41,6 @@ void main(void)
 	{
 		gl_Position = quad[ gl_VertexID ];
 		outData.tex_coord = 0.5*(quad[ gl_VertexID ].xy + vec2(1.0)); 
-		p = vec3(M*vec4(pos_attrib, 1.0));		
-		n = vec3(M*vec4(normal_attrib, 0.0));
 		
 	}
 
