@@ -7,6 +7,7 @@ layout(binding = 1) uniform sampler2D fbo_tex;
 layout(location = 1) uniform float time;
 layout(location = 2) uniform int pass;
 layout(location = 3) uniform int mode;
+layout(location = 4) uniform int sign;
 
 layout(std140, binding = 0) uniform SceneUniforms
 {
@@ -87,9 +88,50 @@ vec4 motion()
 	frames = texture(fbo_tex, inData.tex_coord).rgb * weight[0];
 	float glowFac = 2.0f;
 
-	for(int i = 1; i < 5; ++i)
+	int last;
+
+	if(sign == 0)
 	{
-		frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+
+		for(int i = 1; i < 5; ++i)
+		{
+			frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+		}
+
+		last = 0;
+
+	}
+
+	else if (sign == 1)
+	{
+		for(int i = 1; i < 5; ++i)
+		{
+			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+		}
+
+		last = 1;
+
+	}
+
+	else
+	{
+		if(last == 0)
+		{
+			for(int i = 5; i < 0; --i)
+			{
+				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
+			}
+		}
+
+		else
+		{  	
+			for(int i = 5; i < 0; --i)
+			{
+				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
+			}
+		}
 	}
 
 	m = vec4(frames, 1.0);

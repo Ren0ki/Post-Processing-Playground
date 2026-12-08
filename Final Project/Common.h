@@ -27,7 +27,7 @@ extern int tex_var = 1;
 extern int currPos = 0;
 extern int lastPos = 0;
 extern int deltaPos = 0;
-extern int sign = 0;
+extern int sign_var = 0;
 
 //DOUBLES
 double currTime = 0;

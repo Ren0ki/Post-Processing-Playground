@@ -230,6 +230,13 @@ void idle()
     {
         glUniform1f(time_loc, time_sec);
     }
+
+    //float sign_loc = glGetUniformLocation(scene::shader, "sign");
+    //if (sign_var != -1)
+    //{
+    //    glUniform1f(sign_loc, sign_var);
+    //}
+
 }
 
 //SHADERS
@@ -445,22 +452,24 @@ int main(void)
 
         //==================== POS LOOP ====================//
 
-        for (int i = 0; i < 1; i++)
-        {
-            currPos = xPos_var;
-        }
-
+     
+        currPos = xPos_var;
         deltaPos = currPos - lastPos;
 
         if (deltaPos < 0)
         {
-            sign = false;
+            glUniform1i(UniformLocs::sign, 0);
+            cout << "NEGATIVE" << endl;
+        }
+        else if(deltaPos > 0)
+        {
+            glUniform1i(UniformLocs::sign, 1);
+            cout << "POSITIVE" << endl;
         }
         else
         {
-            sign = true;
+            glUniform1i(UniformLocs::sign, 2);
         }
-
         lastPos = currPos;
 
         display(window);

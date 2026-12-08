@@ -51,6 +51,8 @@ namespace scene
     GLuint material_ubo = -1;
     GLuint skybox_tex_id = -1;
 
+    GLuint sign_id = -1;
+
     //POST
     int mode = 0;
 
@@ -78,6 +80,7 @@ namespace UniformLocs
     int time = 1;
     int pass = 2;
     int mode = 3;
+    int sign = 4;
     int skybox_tex;
 }
 
