@@ -6,8 +6,9 @@ C:\Users\conta\Downloads\CGT52000\imgui-master\imgui_draw.cpp;C:\Users\conta\Dow
 C:\Users\conta\Downloads\CGT52000\imgui-master\imgui_tables.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\imgui_tables.obj
 C:\Users\conta\Downloads\CGT52000\imgui-master\imgui_widgets.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\imgui_widgets.obj
 C:\Users\conta\Downloads\CGT52000\Final Project\DebugCallback.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\DebugCallback.obj
-C:\Users\conta\Downloads\CGT52000\Final Project\Gui.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\Gui.obj
+C:\Users\conta\Downloads\CGT52000\Final Project\gui.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\gui.obj
 C:\Users\conta\Downloads\CGT52000\Final Project\InitShader.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\InitShader.obj
 C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\FinalProject.obj
 C:\Users\conta\Downloads\CGT52000\Final Project\LoadMesh.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\LoadMesh.obj
 C:\Users\conta\Downloads\CGT52000\Final Project\LoadTexture.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\LoadTexture.obj
+C:\Users\conta\Downloads\CGT52000\Final Project\Sound.cpp;C:\Users\conta\Downloads\CGT52000\Final Project\x64\Debug\Sound.obj

@@ -12,7 +12,6 @@
 
 #include <iostream>
 #include <sstream>
-#include <fstream>
 
 #include "DebugCallback.h"
 #include "InitShader.h"  
@@ -22,141 +21,11 @@
 #include "Common.h"
 #include "Structs.h"
 #include "Namespaces.h"
-#include "Gui.h"
+#include "Sound.h"
+
+//Mini audio
 
 using namespace std;
-
-//====================MAIN GUI====================//
-
-void perms()
-{
-    ImGui::Begin("Permissions");
-
-    //AUTO ROTATE
-    ImGui::Text("Rotation");
-
-    //try ptr
-    if (ImGui::Checkbox("Auto", &auto_rotate))
-    {
-        if (!autoFlag)
-        {
-            autoFlag = 1;
-        }
-        else
-        {
-            autoFlag = 0;
-        }
-    }
-
-    ImGui::SameLine();
-
-    //RESET ANGLE
-    if (ImGui::RadioButton("Reset", FALSE))
-    {
-        angle = 0;
-    }
-    ImGui::Text(" ");
-
-    //RESTORE DEFAULT
-    if (ImGui::RadioButton("Restore Default", FALSE))
-    {
-        xCamPos_var = 0.0f;
-        yCamPos_var = 0.0f;
-        zCamPos_var = 0.0f;
-        angle = 0.0f;
-        xPos_var = 0.001f;
-        yPos_var = 0.001f;
-        zPos_var = 0.001f;
-        scale = 1.0f;
-    }
-    ImGui::End();
-}
-
-//====================POSITIONING====================//
-
-void positioning()
-{
-    ImGui::Begin("Positioning");
-
-    //ROTATION
-    ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
-    ImGui::SliderFloat("Scale", &scale, -10.0f, +10.0f);
-
-    //TRANSLATION
-    ImGui::Text("Translation");
-    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
-    ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
-    ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
-    ImGui::Text(" ");
-
-    //CAMERA
-    ImGui::Text("Camera");
-    ImGui::SliderFloat("X Pivot", &xCamPos_var, -10.0f, 10.0f);
-    ImGui::SliderFloat("Y Pivot", &yCamPos_var, -10.0f, 10.0f);
-    ImGui::SliderFloat("Z Pivot", &zCamPos_var, -10.0f, 10.0f);
-    ImGui::Text(" ");
-
-    //FOV
-    ImGui::Text("Field of View");
-    ImGui::SliderFloat("FOV", &fov, 0.0f, 180.0f);
-
-    ImGui::End();
-}
-
-//====================LIGHTING====================//
-
-
-void lighting()
-{
-    ImGui::Begin("Lighting");
-
-    //POINT LIGHT
-    ImGui::Text(" ");
-    ImGui::SliderFloat("Point Light Pos", &pointLightPos_var, 1.0f, 3.0f);
-
-    ImGui::Text(" ");
-    ImGui::Text("Shine");
-
-    ImGui::Text(" ");
-    ImGui::SliderFloat("Shininess", &specExp_var, 0.0f, 100.0f);
-
-    ImGui::End();
-}
-
-//====================EFFECTS====================//
-
-void effects()
-{
-    ImGui::Begin("Effects");
-
-    if (ImGui::RadioButton("Chromatic Aberration", FALSE))
-    {
-        pass_var = 1;
-        cout << pass_var << endl;
-    }
-    else if (ImGui::RadioButton("Motion Blur", FALSE))
-    {
-        pass_var = 2;
-    }
-    else if (ImGui::RadioButton("Depth of Field", FALSE))
-    {
-        pass_var = 3;
-    }
-    else if (ImGui::RadioButton("Noise", FALSE))
-    {
-        pass_var = 4;
-    }
-    else if (ImGui::RadioButton("Bloom", FALSE))
-    {
-        pass_var = 5;
-    }
-    else
-    {
-        pass_var = 0;
-    }
-
-    ImGui::End();
-}
 
 void draw_gui(GLFWwindow* window)
 {
@@ -165,104 +34,193 @@ void draw_gui(GLFWwindow* window)
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
-    perms();
-    positioning();
-    lighting();
-    effects();
+    ImGui::Begin("GUI");
+
+    //====================PERMS====================//
+    ImGui::Text(" ");
+    ImGui::Text("Permissions");
+
+    //AUTO ROTATE
+    if (ImGui::Checkbox("Auto Rotate", &auto_rotate))
+    {
+        switch (autoFlag)
+        {
+            case 0: 
+                autoFlag = 1;
+                break;
+            case 1: 
+                autoFlag = 0;
+                break;
+        }
+    }
+
+    ImGui::Text(" ");
+
+    //RESTORE DEFAULT
+    if (ImGui::RadioButton("Restore Default", FALSE))
+    {
+        angle = 0.0f;
+        xPos_var = 0.001f;
+    }
+    ImGui::Text(" ");
+
+    //====================POSITIONING====================//
+    ImGui::Text("Positioning");
+    //ROTATION
+    ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
+    ImGui::Text(" ");
+
+    //TRANSLATION
+    ImGui::Text("Translation");
+    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+    ImGui::Text(" ");
+
+    //====================EFFECTS====================//
+    ImGui::Text("Effects");
+    //NO EFFECT
+    ImGui::RadioButton("Disable Effects", &scene::mode, 0); ImGui::SameLine();
+    //CHROMATIC ABERRATION
+    ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
+    //BLOOM
+    ImGui::RadioButton("Bloom", &scene::mode, 2);
+    //NOISE
+    //ImGui::RadioButton("Noise", &scene::mode, 3);
+    //DEPTH OF FIELD
+    //ImGui::RadioButton("Depth of Field", &scene::mode, 4);
+    //MOTION BLUR
+    ImGui::RadioButton("Motion Blur", &scene::mode, 5);
+    //NO MUSIC
+    //ImGui::RadioButton("Disable Music", &scene::mode, 6);
+
+    glUniform1i(UniformLocs::mode, scene::mode);
+
+    ImGui::End();
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
 }
 
-//MOTION BLUR FBO
-void motion_blur(GLFWwindow* window)
+void sound()
 {
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    int currSound = 0;
+    int lastSound = 0;
 
-    draw_gui(window);
-    glfwSwapBuffers(window);
+    //if (scene::mode != -1)
+    //{
+    //    PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
+    //    cout << scene::mode << endl;
+    //}
+
+    switch (scene::mode)
+    {
+    case 0: 
+        currSound = 0;
+        PlaySound(NULL, 0, 0);
+        PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
+        break;
+
+    case 1:
+        currSound = 1;
+        PlaySound(NULL, 0, 0);
+        if (lastSound != currSound)
+        {
+            PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
+            cout << scene::mode << endl;
+            break;
+        }
+    case 2:
+        currSound = 2;
+        PlaySound(NULL, 0, 0);
+        if (lastSound != currSound)
+        {
+            PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
+            cout << scene::mode << endl;
+            break;
+        }
+    case 3:
+        currSound = 3;
+        PlaySound(NULL, 0, 0);
+        if (lastSound != currSound)
+        {
+            PlaySound(scene::noise_sound, NULL, SND_FILENAME | SND_ASYNC);
+            cout << scene::mode << endl;
+            break;
+        }
+    case 4:
+        currSound = 4;
+        PlaySound(NULL, 0, 0);
+        if (lastSound != currSound)
+        {
+            PlaySound(scene::depth_sound, NULL, SND_FILENAME | SND_ASYNC);
+            cout << scene::mode << endl;
+            break;
+        }
+    }
+
+    lastSound = currSound;
 }
 
 //DISPLAY
 void display(GLFWwindow* window)
 {
-
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-    //====================CAMERA POSITION====================//
-    glm::vec3 cameraPos = glm::vec3(0.0f, -yCamPos_var, 1.0f - zCamPos_var);
-    glm::vec3 cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
-    glm::vec3 cameraForward = glm::vec3(0.0f, 0.0f, -1.0f);
-
     //====================MVP====================//
     M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, zPos_var)) *
-        glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) * //==========PROJECT COMPONENT: AUTO ROTATE==========//
+        glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) * 
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
-    P = glm::perspective(glm::radians(fov), (vpWidth / vpHeight), 0.1f, 25.0f);
-
-    glm::mat4 PVM = P * V * M;
-    glm::mat4 model = M;
+    P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
     SceneData.PV = P * V;
-
-    //Set the value of the variable at a specific location
-    glUniformMatrix4fv(scene::PVM_loc, 1, false, glm::value_ptr(PVM));
-    glUniformMatrix4fv(scene::model_loc, 1, false, glm::value_ptr(model));
-    glBindVertexArray(scene::mesh.mVao);
-
-    //==================== TEXTURE ====================//
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, scene::tex_id);
 
     //==================== SHADER ====================//
     glUseProgram(scene::shader);
-    int tex_loc = glGetUniformLocation(scene::shader, "diffuse_tex");
-    int blend_loc = glGetUniformLocation(scene::shader, "blend_tex");
-    int noise_loc = glGetUniformLocation(scene::shader, "noise_tex");
 
-    //==================== LOCATIONS ====================//
-    if (tex_loc != -1)
-    {
-        glUniform1i(tex_loc, 0); // we bound our texture to texture unit 0
-    }
-    if (blend_loc != -1)
-    {
-        glUniform1i(blend_loc, 0); // we bound our texture to texture unit 0
-    }
-    if (tex_loc != -1)
-    {
-        glUniform1i(noise_loc, 0); // we bound our texture to texture unit 0
-    }
+    //==================== TEXTURE ====================//
+    glBindTextureUnit(0, scene::tex_id);
+    
+    //==================== MODEL ====================//
+    glUniformMatrix4fv(UniformLocs::M, 1, false, glm::value_ptr(M));
 
     //==================== UNIFORM BUFFER ====================//
-    //glBindBuffer(GL_UNIFORM_BUFFER, scene::scene_ubo);
-    //glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(SceneData), &SceneData);
-    //glBindBuffer(GL_UNIFORM_BUFFER, 0);
+    glBindBuffer(GL_UNIFORM_BUFFER, scene::scene_ubo);
+    glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(SceneData), &SceneData);
+    glBindBuffer(GL_UNIFORM_BUFFER, 0);
 
-    //==================== PASSES ====================//
-    //glUniform1i(UniformLocs::pass, 0);
-    //glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); // Render to FBO.
-    //glDrawBuffer(GL_COLOR_ATTACHMENT0); //Out variable in
+    //==================== PASS 0 ====================//
+    glUniform1i(UniformLocs::pass, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); // Render to FBO.
+    glDrawBuffer(GL_COLOR_ATTACHMENT0); //Out variable in
 
-    //glUniform1i(UniformLocs::pass, 1); //Pass 1
-    //glBindFramebuffer(GL_FRAMEBUFFER, 0);
-    //glDrawBuffer(GL_BACK);
+    //==================== FBO TEXTURE SIZE ====================//
+    int tex_size[2];
+    const int lod = 0;
+    glGetTextureLevelParameteriv(scene::fbo_tex, lod, GL_TEXTURE_WIDTH, &tex_size[0]);
+    glGetTextureLevelParameteriv(scene::fbo_tex, lod, GL_TEXTURE_HEIGHT, &tex_size[1]);
+    glViewport(0, 0, tex_size[0], tex_size[1]);
+   
+    
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    scene::mesh.DrawMesh();
+    //==================== VERTEX ARRAY ====================//
+    glBindVertexArray(scene::mesh.mVao);
+    glDrawElements(GL_TRIANGLES, scene::mesh.mSubmesh[0].mNumIndices, GL_UNSIGNED_INT, 0);
+
+    //==================== PASS 1 ====================//
+    glUniform1i(UniformLocs::pass, 1); //Pass 
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glDrawBuffer(GL_BACK);
+    glViewport(0, 0, window::size[0], window::size[1]);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glBindTextureUnit(1, scene::fbo_tex);
+
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+
     draw_gui(window);
     glfwSwapBuffers(window);
 }
 
-
 void idle()
 {
-    //==================== PVM ====================//
-    glm::mat4 PVM = P * V * M;
-    glm::mat4 model = M;
-
-    glUniformMatrix4fv(scene::PVM_loc, 1, false, glm::value_ptr(PVM));
-    glUniformMatrix4fv(scene::model_loc, 1, false, glm::value_ptr(model));
-
     //==================== TIME ====================//
     float time_sec = static_cast<float>(glfwGetTime());
     int time_loc = glGetUniformLocation(scene::shader, "time");
@@ -270,45 +228,6 @@ void idle()
     {
         glUniform1f(time_loc, time_sec);
     }
-
-    //==================== DEBUG ====================//
-    int debug_loc = glGetUniformLocation(scene::shader, "debug");
-    if (debug_loc != -1)
-    {
-        glUniform4fv(debug_loc, 1, &scene::debug.x);
-    }
-
-    //==================== LOCATIONS ====================//
-    float camPos_loc = glGetUniformLocation(scene::shader, "viewPos");
-    if (xCamPos_var != -1 && yCamPos_var != -1 && zCamPos_var != -1)
-    {
-        glUniform3f(camPos_loc, xCamPos_var, yCamPos_var, zCamPos_var);
-    }
-
-    int specExp_loc = glGetUniformLocation(scene::shader, "a");
-    if (specExp_var != -1)
-    {
-        glUniform1f(specExp_loc, specExp_var);
-    }
-
-    int pointLightPos_loc = glGetUniformLocation(scene::shader, "pointLightPos");
-    if (pointLightPos_var != -1)
-    {
-        glUniform3f(pointLightPos_loc, 0.0f, pointLightPos_var, 0.0f);
-    }
-
-    float fragPos_loc = glGetUniformLocation(scene::shader, "fragPos");
-    if (xPos_var != -1 && yPos_var != -1 && zPos_var != -1)
-    {
-        glUniform3f(fragPos_loc, xPos_var, yPos_var, zPos_var);
-    }
-
-    int pass_loc = glGetUniformLocation(scene::shader, "pass");
-    if (pass_var != -1)
-    {
-        glUniform1i(pass_loc, pass_var);
-    }
-
 }
 
 //SHADERS
@@ -319,15 +238,9 @@ void reload_shader()
     std::string vs = scene::shader_dir + scene::vertex_shader;
     std::string fs = scene::shader_dir + scene::fragment_shader;
 
-    cout << "vs: " << vs << endl;
-    cout << "fs: " << fs << endl;
-
     GLuint new_shader = InitShader(vs.c_str(), fs.c_str());
 
-    cout << "New shader" << endl;
-
-
-    if (new_shader == -1) // loading failed
+    if (new_shader == -1) 
     {
         glClearColor(1.0f, 0.0f, 1.0f, 0.0f);
     }
@@ -339,10 +252,6 @@ void reload_shader()
             glDeleteProgram(scene::shader);
         }
         scene::shader = new_shader;
-
-        glUseProgram(scene::shader);
-        scene::PVM_loc = glGetUniformLocation(scene::shader, "PVM");
-        scene::model_loc = glGetUniformLocation(scene::shader, "model");
     }
 }
 
@@ -367,25 +276,12 @@ void keyboard(GLFWwindow* window, int key, int scancode, int action, int mods)
     }
 }
 
-
 void init()
 {
 
     //==================== INITIAL DATA ====================//
     glewInit();
     RegisterDebugCallback();
-
-    std::ostringstream oss;
-    oss << "Vendor: " << glGetString(GL_VENDOR) << std::endl;
-    oss << "Renderer: " << glGetString(GL_RENDERER) << std::endl;
-    oss << "Version: " << glGetString(GL_VERSION) << std::endl;
-    oss << "GLSL Version: " << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
-
-    //==================== INFO ====================//
-    std::cout << oss.str();
-    std::fstream info_file("info.txt", std::ios::out | std::ios::trunc);
-    info_file << oss.str();
-    info_file.close();
 
     //==================== CLEAR COLOR ====================//
     glClearColor(window::clear_color[0], window::clear_color[1], window::clear_color[2], window::clear_color[3]);
@@ -400,17 +296,27 @@ void init()
     scene::noise_id = LoadTexture(scene::asset_dir + scene::noise_name);
     scene::blend_id = LoadTexture(scene::asset_dir + scene::blend_name);
 
+    //====================TEXTURE ATTACHMENTS====================//
+    glGenTextures(1, &scene::fbo_tex);
+    glBindTexture(GL_TEXTURE_2D, scene::fbo_tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, window::size[0], window::size[1], 0, GL_RGB, GL_UNSIGNED_BYTE, 0);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glBindTexture(GL_TEXTURE_2D, 0);
+
     //==================== BUFFERS ====================//
     //RENDER BUFFER
     GLuint rbo = -1;
-    glGenRenderbuffers(1, &rbo);
-    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+    glGenRenderbuffers(1, &rbo); //create
+    glBindRenderbuffer(GL_RENDERBUFFER, rbo); //bind
     glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, window::size[0], window::size[1]);
 
     //FRAME BUFFER
-    glGenFramebuffers(1, &scene::fbo);
-    glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, scene::tex_id, 0);
+    glGenFramebuffers(1, &scene::fbo); //create
+    glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); //bind
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, scene::fbo_tex, 0);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rbo);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -420,6 +326,13 @@ void init()
     glBufferData(GL_UNIFORM_BUFFER, sizeof(SceneUniforms), nullptr, GL_STREAM_DRAW);
     glBindBufferBase(GL_UNIFORM_BUFFER, UboBinding::scene, scene::scene_ubo);
 
+    //LIGHT BUFFERS
+    glGenBuffers(1, &scene::light_ubo);
+    glBindBuffer(GL_UNIFORM_BUFFER, scene::light_ubo);
+    glBufferData(GL_UNIFORM_BUFFER, sizeof(LightUniforms), &LightData, GL_STREAM_DRAW);
+    glBindBufferBase(GL_UNIFORM_BUFFER, UboBinding::light, scene::light_ubo);
+
+    glBindBuffer(GL_UNIFORM_BUFFER, 0);
 }
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
@@ -486,6 +399,8 @@ int main(void)
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwMakeContextCurrent(window);
 
+    //==================== SFX ====================//
+    sound();
 
     //==================== INIT ====================//
     init();
@@ -494,30 +409,45 @@ int main(void)
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 150");
 
-    //==================== TIME INTERVALS ====================//
     double lastTime = glfwGetTime();
     double deltaTime = 0;
-    double currTime = 0;
 
-    cout << lastTime << endl;
+    float currPos = 0;
+    float lastPos = 0;
+    float deltaPos = 0;
+    float lastDir = 0;
+    float currDir = 0;
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
     {
-
-        //==================== TIME LOOP ====================//
         currTime = glfwGetTime();
         deltaTime += (currTime - lastTime);
         lastTime = currTime;
 
+        //==================== TIME LOOP ====================//
+
         if (!autoFlag)
         {
-            currTime -= currTime;
+            deltaTime = 0;
         }
         else
         {
             angle = currTime;
+            if (deltaTime >= glm::pi<float>() * 2)
+            {
+                angle = 0; //This doesnt work bc currTime never resets
+                deltaTime = 0;
+            }
         }
+
+
+        currPos = xPos_var;
+        deltaPos += (currPos - lastPos);
+        lastPos = currPos;
+
+        //cout << deltaPos << endl;
+        //cout << currTime << endl;
 
         display(window);
         glfwPollEvents();

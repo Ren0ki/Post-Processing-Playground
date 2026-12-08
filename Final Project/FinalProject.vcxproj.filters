@@ -19,6 +19,9 @@
     <Filter Include="imgui">
       <UniqueIdentifier>{e9a39bae-9c57-476d-9ad7-7dc9f3d35110}</UniqueIdentifier>
     </Filter>
+    <Filter Include="audio">
+      <UniqueIdentifier>{47dbd970-c376-41ce-b0f2-7fbfdec9c3c6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="FinalProject.cpp">
@@ -57,7 +60,10 @@
     <ClCompile Include="..\imgui-master\backends\imgui_impl_opengl3.cpp">
       <Filter>imgui</Filter>
     </ClCompile>
-    <ClCompile Include="Gui.cpp">
+    <ClCompile Include="Sound.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="gui.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -98,7 +104,10 @@
     <ClInclude Include="Namespaces.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Gui.h">
+    <ClInclude Include="Sound.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="gui.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -109,5 +118,25 @@
     <None Include="shaders\final_vs.glsl">
       <Filter>shaders</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="..\FinalProjectRedo\audio\depth.mp3">
+      <Filter>audio</Filter>
+    </Media>
+    <Media Include="..\FinalProjectRedo\audio\bg.wav">
+      <Filter>audio</Filter>
+    </Media>
+    <Media Include="..\FinalProjectRedo\audio\pos.wav">
+      <Filter>audio</Filter>
+    </Media>
+    <Media Include="..\FinalProjectRedo\audio\noise.wav">
+      <Filter>audio</Filter>
+    </Media>
+    <Media Include="..\FinalProjectRedo\audio\bloom.wav">
+      <Filter>audio</Filter>
+    </Media>
+    <Media Include="..\FinalProjectRedo\audio\chrom.wav">
+      <Filter>audio</Filter>
+    </Media>
   </ItemGroup>
 </Project>

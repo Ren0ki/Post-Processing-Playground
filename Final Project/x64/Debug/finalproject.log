@@ -5,19 +5,15 @@ C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(1
       C:\Users\conta\Downloads\CGT52000\include\GLFW\glfw3.h(123,11):
       see previous definition of 'APIENTRY'
   
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(281,22): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(284,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(299,23): warning C4244: 'initializing': conversion from 'GLint' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(302,21): warning C4244: 'argument': conversion from 'float' to 'GLint', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(429,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(430,16): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(444,40): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(445,24): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(452,19): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(453,37): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(459,35): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(459,26): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(518,21): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(359,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(360,16): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(374,40): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(375,24): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(382,19): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(383,37): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(389,35): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(389,26): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(452,21): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   finalproject.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   1 File(s) copied
@@ -29,7 +25,9 @@ C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(518,21): warnin
   C:\Users\conta\Downloads\CGT52000\lib\glew32.dll
   C:\Users\conta\Downloads\CGT52000\lib\glfw3.dll
   4 File(s) copied
+  C:\Users\conta\Downloads\CGT52000\Final Project\assets\cube.obj
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\noise.png
+  C:\Users\conta\Downloads\CGT52000\Final Project\assets\sky.png
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\suzanne.obj
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\Suzanne_noise.obj
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\Suzanne_Tex.mtl
@@ -38,4 +36,4 @@ C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(518,21): warnin
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\sz_noise.png
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\sz_tex.jpg
   C:\Users\conta\Downloads\CGT52000\Final Project\assets\tex.jpg
-  9 File(s) copied
+  11 File(s) copied

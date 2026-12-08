@@ -1,48 +1,48 @@
-#version 400
+#version 430
 
-uniform sampler2D diffuse_tex;
-uniform sampler2D blend_tex;
-uniform sampler2D noise_tex;
+layout(binding = 0) uniform sampler2D null_tex;
+layout(binding = 1) uniform sampler2D fbo_tex;
+uniform samplerCube skybox_tex;
 
-//ADS
-vec4 phong;
-vec3 diffuse;
-vec3 specular;
-const vec3 l = vec3(0.0, 1.0, 0.0);
 
-//USER VARS
-uniform float time;
-uniform float bright;
-uniform vec3 viewPos;
-uniform int isTex;
-uniform float a;
-uniform vec3 pointLightPos;
-uniform vec3 fragPos;
+layout(location = 1) uniform float time;
+layout(location = 2) uniform int pass;
+layout(location = 3) uniform int mode;
 
-//INS
-//in vec3 fragPos;
-in vec3 nw;
-in vec2 tex_coord;
-in vec3 localPos;
+layout(std140, binding = 0) uniform SceneUniforms
+{
+   mat4 PV;	
+   vec4 eye_w;
+};
+
+layout(std140, binding = 1) uniform LightUniforms
+{
+	vec4 La;
+	vec4 Ld;
+	vec4 Ls;
+	vec4 light_w;
+};
+
+in VertexData
+{
+   vec2 tex_coord;
+   vec3 pw;      
+   vec3 nw;  
+} inData;  
+
+in vec3 p;
+in vec3 n;
 
 //OUTS
 out vec4 fragColor;
-
-//NOISE
-const float threshold = 0.5;
-const float range = 0.5;
-
-//PASSES
-uniform int pass;
 
 vec4 chromatic()
 {
    
    vec4 c = vec4(1.0);
-
-   c.r = texture(diffuse_tex, tex_coord + vec2(0.0, 0.0)).r;
-   c.g = texture(diffuse_tex, tex_coord + vec2(0.011*fract(time*1000.0 + 1500.0*tex_coord.y), 0.0)).g;
-   c.b = texture(diffuse_tex, tex_coord + vec2(-0.001, 0.005)).b;
+   c.r = texture(fbo_tex, inData.tex_coord + vec2(0.01*fract(inData.tex_coord.y), 0.0)).r;
+   c.g = texture(fbo_tex, inData.tex_coord + vec2(0.0, 0.0)).g;
+   c.b = texture(fbo_tex, inData.tex_coord + vec2(-0.001, 0.01)).b;
 
    return c;
 
@@ -50,74 +50,109 @@ vec4 chromatic()
 
 vec4 noise()
 {
+   vec4 n = vec4(0.0);
+   float randX = 10;
+   float randY = 20;
+   float x = (randX / 3.142 + 4) * (randY / 5.494 + 4) * ((fract(time) + 1));
+   float noise = mod((mod(x, 13) + 1) * (mod(x, 123) + 1), 0.01) - 0.005;
+   n = vec4(noise, 0.0, 0.0, 1.0);
 
-	float a = (time - int(time));
-	vec4 diff_color = texture2D(diffuse_tex, tex_coord);
-	vec4 blend_color = texture2D(blend_tex, tex_coord);
-	float noise_color = texture2D(noise_tex, fract(tex_coord * 2)).r;
-	float t = smoothstep(threshold - range, threshold + range, noise_color);
-	vec4 n = mix(diff_color, blend_color, t);
+   return n;
 
-	return n;
+}
+
+vec4 bloom()
+{
+	vec4 b = vec4(0.0);
+	vec3 blur = vec3(0.0);
+	float glowFac = 2.5f;
+
+	float weight[5] = float[] (0.2, 0.2, 0.12, 0.054, 0.016);
+	vec2 tex_offset = 1.0 / textureSize(fbo_tex, 0);
+	blur = texture(fbo_tex, inData.tex_coord).rgb * weight[0];
+
+	for(int i = 1; i < 5; ++i)
+	{
+		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 3, 0.0)).rgb * weight[i] * glowFac;
+		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 3, 0.0)).rgb * weight[i];
+	}
+
+	b = vec4(blur, 1.0);
+	return b;
+}
+
+vec4 motion()
+{
+	vec4 m = vec4(0.0);
+	vec3 frames = vec3(0.0);
+
+	float weight[5] = float[] (0.2, 0.2, 0.12, 0.054, 0.016);
+	vec2 tex_offset = 1.0 / textureSize(fbo_tex, 0);
+	frames = texture(fbo_tex, inData.tex_coord).rgb * weight[0];
+	float glowFac = 2.0f;
+
+	for(int i = 1; i < 5; ++i)
+	{
+		frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+	}
+
+	m = vec4(frames, 1.0);
+	return m;
 }
 
 void main(void)
-{   
-	//DEFAULT
-	vec4 tex = texture(diffuse_tex, tex_coord); //read color from texture and assign to outgoing fragment 
-	vec3 n = normalize(nw);
+{
 
-//============================================================================================================//
+	if(pass == 0)
+	{
+		vec4 ktex = texture(null_tex, inData.tex_coord);
 
-	//SPECULAR
-	float specularStrength = 1;
-	vec3 lightPos = vec3(1.2f, 1.0f, 2.0f);
-	vec3 lw = normalize(lightPos - fragPos);
-	vec3 vw = normalize(viewPos - fragPos); //viewDir
-	vec3 rw = reflect(-lw, nw); //reflectDir
+		vec4 amb = ktex * La;
 
-//============================================================================================================//
+		float dist = distance(light_w.xyz, inData.pw.xyz);
+		float atten = 1.0/(dist*dist);
 
-	//Attenuation
-	float constant = 0.0f; //a
-	float linear = 0.0f; //b
-	float quadratic = 1.0f; //c
+		vec3 nw = normalize(inData.nw);
+		vec3 lw = normalize(light_w.xyz - inData.pw.xyz);
+		vec4 diff = atten * ktex * Ld * max(0.0, dot(nw, lw));
 
-//============================================================================================================//
+		vec3 vw = normalize(eye_w.xyz - inData.pw.xyz);
+		vec3 rw = reflect(-lw, nw);
 
-	//POINT
-	float distance = length(pointLightPos - fragPos);
-	float attenuation = 1.0 / (constant + linear * distance + quadratic * (distance * distance));
+		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		vec3 diffuse = vec3(max(0.0, dot(n, l)));
-		specular = specularStrength * pow(clamp(max(dot(rw, vw), 0.0), 0.5f, 100.0f), a) * vec3(1.0, 1.0, 1.0) * attenuation;
-		phong = vec4(diffuse + specular, 1.0);
+		vec4 cubeColor = texture(skybox_tex, normalize(p));
 
-//============================================================================================================//
-
-	//MOTION BLUR
-	//float zOverW = tex2D(diffuse_tex, tex_coord);
-	//float H = vec4(texCoord.x * 2 - 1, (1 - tex_coord.y) * 2 - 1, zOverW, 1);
-//============================================================================================================//
-
-	//FRAG COLOR
-	vec4 tempFragColor = tex;
-	//fragColor = tempFragColor;
-	//fragColor = noise + phong;
+		fragColor = amb + diff + spec + cubeColor;
+	}
 
 	if(pass == 1)
 	{
-		fragColor = chromatic();
-	}
-	if(pass == 4)
-	{
-		fragColor = noise();
-	}
-	else
-	{
-		fragColor = tex + phong;
-	}
-
+			if(mode == 0)
+			{
+				fragColor = texelFetch(fbo_tex, ivec2(gl_FragCoord), 0);
+			}
+			if(mode == 1)
+			{
+				fragColor = chromatic();
+			}
+			if(mode == 2)
+			{
+				fragColor = bloom();
+			}
+			if(mode == 3)
+			{
+			    fragColor = noise();
+			}
+			if(mode == 5)
+			{
+				fragColor = motion(); 
+			}
+			if(mode ==  6)
+			{
+				fragColor = texelFetch(fbo_tex, ivec2(gl_FragCoord), 0);
+			}
+		}
 }
 
 

@@ -5,8 +5,6 @@
 
 //INTS
 extern int autoFlag = 0;
-extern int pass_var = 0;
-extern int frames = 5;
 
 //FLOATS
 extern float aspect;
@@ -15,8 +13,6 @@ extern float xPos_var = 0.001f;
 extern float yPos_var = 0.001f;
 extern float zPos_var = 0.001f;
 extern float scale = 1.0f;
-extern float shine = 1.0f;
-extern float fov = 90.0f;
 extern float vpWidth = 1024;
 extern float vpHeight = 512;
 
@@ -25,13 +21,12 @@ extern float vpHeight = 512;
 extern float xCamPos_var = 0.0f;
 extern float yCamPos_var = 0.0f;
 extern float zCamPos_var = 0.0f;
-extern float specExp_var = 50.0f;
-extern float pointLightPos_var = 2.0f;
 
 //STATIC INTS
 extern int tex_var = 1;
 
 //DOUBLES
+double currTime = 0;
 extern double xoffset = 0.0;
 extern double yoffset = 0.0;
 
@@ -48,3 +43,4 @@ extern bool motion = false;
 extern bool depth = false;
 extern bool noise = false;
 extern bool bloom = false;
+extern bool disabled = false;

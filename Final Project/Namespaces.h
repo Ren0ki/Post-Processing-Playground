@@ -2,32 +2,8 @@
 using namespace std;
 
 #include <GL/glew.h>
-#include <glm/glm.hpp>
 #include <sstream>
-#include "LoadMesh.h"       
-
-
-//UNIFORM BUFFER
-namespace UboBinding
-{
-    int scene = 0;
-    int light = 1;
-    int material = 2;
-}
-
-//UNIFORMS
-namespace Uniforms
-{
-    glm::mat4 Matrix;
-}
-
-//UNIFORM LOCATIONS
-namespace UniformLocs
-{
-    int Matrix;
-    int pass = 0;
-    int mode = 0;
-}
+#include "LoadMesh.h"   
 
 //WINDOW
 namespace window
@@ -46,36 +22,67 @@ namespace scene
     const std::string tex_name = "sz_tex.jpg";
     const std::string blend_name = "sz_blend.png";
     const std::string noise_name = "sz_noise.png";
+    const std::string skybox_mesh_name = "cube.obj";
+    const std::string skybox_texture_name = "sky.png";
+    
+    //SOUNDS
+    const wchar_t* bg_sound = L"audio/bg.wav";
+    const wchar_t* bloom_sound = L"audio/bloom.wav";
+    const wchar_t* chrom_sound = L"audio/chrom.wav";
+    const wchar_t* depth_sound = L"audio/depth.mp3";
+    const wchar_t* noise_sound = L"audio/noise.wav";
+    const wchar_t* pos_sound = L"audio/pos.wav";
 
     //MESHES AND TEXTURES
     MeshData mesh;
+    MeshData skybox_mesh;
     GLuint tex_id = -1; //Texture map for mesh
     GLuint blend_id = -1; //Texture for blend gradient
     GLuint noise_id = -1; //Texture for noise
 
-    //DEBUG
-    glm::vec4 debug = glm::vec4(0.0f);
+    //FRAME BUFFER OBJECT
+    GLuint fbo = -1;
+    GLuint fbo_tex = -1;
+
+    GLuint attribless_vao = -1;
+
+    GLuint scene_ubo = -1;
+    GLuint light_ubo = -1;
+    GLuint material_ubo = -1;
+    GLuint skybox_tex_id = -1;
+
+    //POST
+    int mode = 0;
 
     //SHADERS
     const std::string shader_dir = "shaders/";
     const std::string vertex_shader("final_vs.glsl");
     const std::string fragment_shader("final_fs.glsl");
 
-    //LOCATIONS
-    int PVM_loc = -1;
-    int model_loc = -1;
-
     GLuint shader = -1;
 
-    //FRAME BUFFER OBJECT
-    GLuint fbo = -1;
-    GLuint fbo_tex = -1;
-    GLuint attribless_vao = -1;
-    GLuint scene_ubo = -1;
-    GLuint light_ubo = -1;
-    GLuint material_ubo = -1;
-
-    //POST
-    int mode = 0;
-
 }
+
+//UNIFORM BUFFER
+namespace UboBinding
+{
+    int scene = 0;
+    int light = 1;
+}
+
+//UNIFORM LOCATIONS
+namespace UniformLocs
+{
+    int M = 0;
+    int PV;
+    int time = 1;
+    int pass = 2;
+    int mode = 3;
+    int skybox_tex;
+}
+
+namespace Uniforms
+{
+    glm::mat4 PV;
+}
+

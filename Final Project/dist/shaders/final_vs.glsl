@@ -1,43 +1,53 @@
-#version 400            
-uniform mat4 PVM;
-uniform mat4 model;
-uniform float time;
-uniform float clip;
+#version 430            
 
-uniform vec4 debug = vec4(0.0);
-uniform mat4 autoRotate;
+layout(location = 0) uniform mat4 M;
+layout(location = 1) uniform float time;
+layout(location = 2) uniform int pass = 0;
 
-varying vec3 red_ref;
-varying vec3 green_ref;
-varying vec3 blue_ref;
+layout(std140, binding = 0) uniform SceneUniforms
+{
+   mat4 PV;	
+   vec4 eye_w;
+};
 
 in vec3 pos_attrib; //this variable holds the position of mesh vertices
 in vec2 tex_coord_attrib;
 in vec3 normal_attrib;  
-in vec3 localPos_attrib;
 
-out vec2 tex_coord; //pos
-out vec3 localPos;
-out vec3 nw;
-out vec3 fragPos;
- 
+layout(location = 10) in vec4 amd_pos_attrib;
+
+out VertexData
+{
+	vec2 tex_coord;
+	vec3 pw;
+	vec3 nw;
+} outData;
+
+
+out vec3 p;
+out vec3 n;
+
+const vec4 quad[4] = vec4[] (vec4(-1.0, 1.0, 0.0, 1.0), 
+							 vec4(-1.0, -1.0, 0.0, 1.0), 
+						     vec4( 1.0, 1.0, 0.0, 1.0), 
+							 vec4( 1.0, -1.0, 0.0, 1.0) );
 void main(void)
 {
-	vec3 disp = sin(-3.0 * time + 10.0 * pos_attrib.x) * vec3(0.0, 0.0, 0.0f); 
-	gl_Position = PVM*vec4(pos_attrib - disp, 1.0); //clip coordinates transform vertices and send result into pipeline
-	fragPos = vec3(model * vec4(pos_attrib, 1.0));
-	tex_coord = tex_coord_attrib; //send tex_coord to fragment shader
-	fragPos = vec3(vec4(pos_attrib, 1.0));
-	localPos = localPos_attrib;
-	nw = normal_attrib;
 
-	//============================================================================================================//
-	//CHROMATIC ABERRATION
-
-	//vec3 redRef = refract(incidentVector, normalVector, ratioR);
-	//vec3 greenRef = refract(incidentVector, normalVector, ratioG);
-	//vec3 blueRef = refract(incidentVector, normalVector, ratioB);
-
-
+	if(pass == 0)
+	{
+	   gl_Position = PV * M*vec4(pos_attrib, 1.0); //clip coordinates transform vertices and send result into pipeline
+	   outData.tex_coord = tex_coord_attrib;           //send tex_coord to fragment shader
+       outData.pw = vec3(M * vec4(pos_attrib, 1.0));		//world-space vertex position
+	   outData.nw = vec3(M * vec4(normal_attrib, 0.0));	//world-space normal vector
+	}
+	if(pass == 1)
+	{
+		gl_Position = quad[ gl_VertexID ];
+		outData.tex_coord = 0.5*(quad[ gl_VertexID ].xy + vec2(1.0)); 
+		p = vec3(M*vec4(pos_attrib, 1.0));		
+		n = vec3(M*vec4(normal_attrib, 0.0));
+		
+	}
 
 }
