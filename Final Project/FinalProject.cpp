@@ -22,11 +22,13 @@
 #include "Common.h"
 #include "Structs.h"
 #include "Namespaces.h"
+#include "miniaudio.h"
 #include "Sound.h"
 
 //Mini audio
 
 using namespace std;
+
 
 void draw_gui(GLFWwindow* window)
 {
@@ -46,12 +48,12 @@ void draw_gui(GLFWwindow* window)
     {
         switch (autoFlag)
         {
-            case 0: 
-                autoFlag = 1;
-                break;
-            case 1: 
-                autoFlag = 0;
-                break;
+        case 0:
+            autoFlag = 1;
+            break;
+        case 1:
+            autoFlag = 0;
+            break;
         }
     }
 
@@ -74,6 +76,8 @@ void draw_gui(GLFWwindow* window)
     //TRANSLATION
     ImGui::Text("Translation");
     ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+    //ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
+    //ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
     ImGui::Text(" ");
 
     //====================EFFECTS====================//
@@ -84,16 +88,11 @@ void draw_gui(GLFWwindow* window)
     ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
     //BLOOM
     ImGui::RadioButton("Bloom", &scene::mode, 2);
-    //NOISE
-    //ImGui::RadioButton("Noise", &scene::mode, 3);
-    //DEPTH OF FIELD
     //ImGui::RadioButton("Depth of Field", &scene::mode, 4);
     //MOTION BLUR
     ImGui::RadioButton("Motion Blur", &scene::mode, 5);
     //NO MUSIC
     //ImGui::RadioButton("Disable Music", &scene::mode, 6);
-
-
 
     glUniform1i(UniformLocs::mode, scene::mode);
 
@@ -102,66 +101,48 @@ void draw_gui(GLFWwindow* window)
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
+    cout << scene::mode << endl;
+
 }
 
 void sound()
 {
-    int currSound = 0;
-    int lastSound = 0;
-
-    //if (scene::mode != -1)
-    //{
-    //    PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
-    //    cout << scene::mode << endl;
-    //}
-
     switch (scene::mode)
     {
-    case 0: 
-        currSound = 0;
+    case 0:
         PlaySound(NULL, 0, 0);
+        //PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
         PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
+        cout << scene::mode << endl;
         break;
 
     case 1:
-        currSound = 1;
         PlaySound(NULL, 0, 0);
-        if (lastSound != currSound)
-        {
-            PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
-            cout << scene::mode << endl;
-            break;
-        }
+        PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
+        cout << scene::mode << endl;
+        break;
+
     case 2:
-        currSound = 2;
         PlaySound(NULL, 0, 0);
-        if (lastSound != currSound)
-        {
-            PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
-            cout << scene::mode << endl;
-            break;
-        }
+        PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
+        cout << scene::mode << endl;
+        break;
+
     case 3:
-        currSound = 3;
         PlaySound(NULL, 0, 0);
-        if (lastSound != currSound)
-        {
-            PlaySound(scene::noise_sound, NULL, SND_FILENAME | SND_ASYNC);
-            cout << scene::mode << endl;
-            break;
-        }
+        PlaySound(scene::noise_sound, NULL, SND_FILENAME | SND_ASYNC);
+        cout << scene::mode << endl;
+        break;
+
     case 4:
-        currSound = 4;
         PlaySound(NULL, 0, 0);
-        if (lastSound != currSound)
-        {
-            PlaySound(scene::depth_sound, NULL, SND_FILENAME | SND_ASYNC);
-            cout << scene::mode << endl;
-            break;
-        }
+        PlaySound(scene::depth_sound, NULL, SND_FILENAME | SND_ASYNC);
+        cout << scene::mode << endl;
+        break;
+
     }
 
-    lastSound = currSound;
+    //lastSound = currSound;
 }
 
 void skybox()
@@ -198,8 +179,8 @@ void display(GLFWwindow* window)
     glUseProgram(scene::shader);
 
     //====================MVP====================//
-    M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, zPos_var)) *
-        glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) * 
+    M = glm::translate(trans, glm::vec3(xPos_var, 0.0, -1.0)) *
+        glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) *
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
     P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
@@ -231,8 +212,8 @@ void display(GLFWwindow* window)
     glGetTextureLevelParameteriv(scene::fbo_tex, lod, GL_TEXTURE_WIDTH, &tex_size[0]);
     glGetTextureLevelParameteriv(scene::fbo_tex, lod, GL_TEXTURE_HEIGHT, &tex_size[1]);
     glViewport(0, 0, tex_size[0], tex_size[1]);
-   
-    
+
+
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     //==================== VERTEX ARRAY ====================//
@@ -281,7 +262,7 @@ void reload_shader()
 
     GLuint new_shader = InitShader(vs.c_str(), fs.c_str());
 
-    if (new_shader == -1) 
+    if (new_shader == -1)
     {
         glClearColor(1.0f, 0.0f, 1.0f, 0.0f);
     }
@@ -339,10 +320,10 @@ void init()
     scene::tex_id = LoadTexture(scene::asset_dir + scene::tex_name);
     scene::noise_id = LoadTexture(scene::asset_dir + scene::noise_name);
     scene::blend_id = LoadTexture(scene::asset_dir + scene::blend_name);
-    
+
     scene::skybox_mesh = LoadMesh(scene::asset_dir + scene::skybox_mesh_name);
     scene::skybox_tex_id = LoadSkybox(scene::asset_dir + scene::skybox_texture_name);
-    
+
     //====================TEXTURE ATTACHMENTS====================//
     glGenTextures(1, &scene::fbo_tex);
     glBindTexture(GL_TEXTURE_2D, scene::fbo_tex);
@@ -400,7 +381,7 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
         if (requiredHeight > width) {
             cout << "ERROR!" << endl;
         }
-        else 
+        else
         {
             vpWidth = static_cast<int>(requiredWidth);
             vpHeight = height;
@@ -464,6 +445,10 @@ int main(void)
     float deltaPos = 0;
     float lastDir = 0;
     float currDir = 0;
+    float mass = 5;
+    float acc = 0;
+    float speed = 0;
+    float friction = 2.0;
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
@@ -490,16 +475,18 @@ int main(void)
 
         //==================== POS LOOP ====================//
 
-     
         currPos = xPos_var;
         deltaPos = currPos - lastPos;
+        cout << "CURR: " << currPos << endl;
+        cout << "LAST: " << lastPos << endl;
+        cout << "DELTA: " << deltaPos << endl;
 
         if (deltaPos < 0)
         {
             glUniform1i(UniformLocs::sign, 0);
             cout << "NEGATIVE" << endl;
         }
-        else if(deltaPos > 0)
+        else if (deltaPos > 0)
         {
             glUniform1i(UniformLocs::sign, 1);
             cout << "POSITIVE" << endl;
@@ -508,6 +495,22 @@ int main(void)
         {
             glUniform1i(UniformLocs::sign, 2);
         }
+
+        ////==================== MOMENTUM =====
+        //cout << "2CURR: " << currPos << endl;
+        //cout << "2LAST: " << lastPos << endl;
+        //cout << "2DELTA: " << deltaPos << endl;
+
+        //if (deltaTime > 0)
+        //{
+        //    acc = 2 * (deltaPos - speed * deltaTime) / (deltaTime * deltaTime);
+        //    cout << "ACC: " << acc << endl;
+        //    speed = 0;//(mass * acc * deltaTime + speed) * friction;
+        //    cout << "SPEED: " << speed << endl;
+        //    xPos_var += mass * acc / 2 * deltaTime * deltaTime + speed * deltaTime;
+        //    cout << "X: " << xPos_var << endl;
+        //}
+
         lastPos = currPos;
 
         display(window);

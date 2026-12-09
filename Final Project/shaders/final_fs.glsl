@@ -161,9 +161,9 @@ void main(void)
 
 		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		//fragColor = amb + diff + spec;
+		fragColor = texture(skybox_tex, normalize(inData.pw)) * 0.25 +  amb + diff + spec;
 
-		fragColor = texture(skybox_tex, normalize(inData.pw));
+		//fragColor =  amb + diff + spec;
 	}
 
 	if(pass == 1)
@@ -194,7 +194,6 @@ void main(void)
 			}
 		}
 }
-
 
 
 
