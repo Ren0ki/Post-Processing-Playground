@@ -7,6 +7,6 @@
 #include "GL/gl.h"
 
 GLuint LoadTexture(const std::string& fname);
-
+GLuint LoadSkybox(const std::string& fname);
 
 #endif

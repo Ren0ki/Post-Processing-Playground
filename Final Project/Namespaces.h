@@ -23,7 +23,7 @@ namespace scene
     const std::string blend_name = "sz_blend.png";
     const std::string noise_name = "sz_noise.png";
     const std::string skybox_mesh_name = "cube.obj";
-    const std::string skybox_texture_name = "sky.png";
+    const std::string skybox_texture_name = "sorbin.png";
     
     //SOUNDS
     const wchar_t* bg_sound = L"audio/bg.wav";
@@ -37,6 +37,7 @@ namespace scene
     MeshData mesh;
     MeshData skybox_mesh;
     GLuint tex_id = -1; //Texture map for mesh
+    GLuint skybox_tex_id = -1;
     GLuint blend_id = -1; //Texture for blend gradient
     GLuint noise_id = -1; //Texture for noise
 
@@ -49,7 +50,6 @@ namespace scene
     GLuint scene_ubo = -1;
     GLuint light_ubo = -1;
     GLuint material_ubo = -1;
-    GLuint skybox_tex_id = -1;
 
     GLuint sign_id = -1;
 
@@ -76,16 +76,18 @@ namespace UboBinding
 namespace UniformLocs
 {
     int M = 0;
-    int PV;
+    //glm::mat4 PV;
     int time = 1;
     int pass = 2;
     int mode = 3;
     int sign = 4;
-    int skybox_tex;
+    int PV = 5;
+    int skybox_tex = 6;
 }
 
 namespace Uniforms
 {
     glm::mat4 PV;
+
 }
 

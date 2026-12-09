@@ -1,8 +1,9 @@
 #version 430
 
+uniform samplerCube skybox_tex;
+
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
-
 
 layout(location = 1) uniform float time;
 layout(location = 2) uniform int pass;
@@ -11,7 +12,6 @@ layout(location = 4) uniform int sign;
 
 layout(std140, binding = 0) uniform SceneUniforms
 {
-   mat4 PV;	
    vec4 eye_w;
 };
 
@@ -28,6 +28,8 @@ in VertexData
    vec2 tex_coord;
    vec3 pw;      
    vec3 nw;  
+   vec3 p;
+   vec3 n;
 } inData;  
 
 //OUTS
@@ -112,22 +114,24 @@ vec4 motion()
 		last = 1;
 
 	}
+
 	else
 	{
 		if(last == 0)
 		{
-		
-			for(int i = 1; i < 5; ++i)
+			for(int i = 5; i < 0; --i)
 			{
 				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
 			}
 		}
 
 		else
 		{  	
-			for(int i = 1; i < 5; ++i)
+			for(int i = 5; i < 0; --i)
 			{
 				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
 			}
 		}
 	}
@@ -157,7 +161,9 @@ void main(void)
 
 		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		fragColor = amb + diff + spec;
+		//fragColor = amb + diff + spec;
+
+		fragColor = texture(skybox_tex, normalize(inData.pw));
 	}
 
 	if(pass == 1)

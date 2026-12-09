@@ -12,6 +12,7 @@
 
 #include <iostream>
 #include <sstream>
+#include <fstream>
 
 #include "DebugCallback.h"
 #include "InitShader.h"  
@@ -163,25 +164,54 @@ void sound()
     lastSound = currSound;
 }
 
+void skybox()
+{
+    glClear(GL_DEPTH_BUFFER_BIT);
+
+    //==================== SHADER ====================//
+    glUseProgram(scene::shader);
+
+    //SKYBOX VARS
+    glm::mat4 Vsky = V;
+    Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    glm::mat4 PVsky = P * Vsky;
+    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PVsky));
+
+    //BIND SKYBOX
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
+    glUniform1i(UniformLocs::skybox_tex, 1);
+
+    //DEPTH MASK
+    glDepthMask(GL_FALSE);
+    glBindVertexArray(scene::skybox_mesh.mVao);
+    scene::skybox_mesh.DrawMesh();
+    glDepthMask(GL_TRUE);
+}
+
 //DISPLAY
 void display(GLFWwindow* window)
 {
+    glClear(GL_DEPTH_BUFFER_BIT);
+
+    //==================== SHADER ====================//
+    glUseProgram(scene::shader);
+
     //====================MVP====================//
     M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, zPos_var)) *
         glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) * 
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
     P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
-    SceneData.PV = P * V;
-
-    //==================== SHADER ====================//
-    glUseProgram(scene::shader);
+    //SceneData.PV = P * V;
+    glm::mat4 PV = P * V;
 
     //==================== TEXTURE ====================//
     glBindTextureUnit(0, scene::tex_id);
-    
+
     //==================== MODEL ====================//
     glUniformMatrix4fv(UniformLocs::M, 1, false, glm::value_ptr(M));
+    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PV));
 
     //==================== UNIFORM BUFFER ====================//
     glBindBuffer(GL_UNIFORM_BUFFER, scene::scene_ubo);
@@ -192,6 +222,8 @@ void display(GLFWwindow* window)
     glUniform1i(UniformLocs::pass, 0);
     glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); // Render to FBO.
     glDrawBuffer(GL_COLOR_ATTACHMENT0); //Out variable in
+
+    skybox();
 
     //==================== FBO TEXTURE SIZE ====================//
     int tex_size[2];
@@ -262,6 +294,9 @@ void reload_shader()
         }
         scene::shader = new_shader;
     }
+
+    UniformLocs::skybox_tex = glGetUniformLocation(scene::shader, "skybox_tex");
+
 }
 
 //==================== KEYBOARD ====================//
@@ -304,7 +339,10 @@ void init()
     scene::tex_id = LoadTexture(scene::asset_dir + scene::tex_name);
     scene::noise_id = LoadTexture(scene::asset_dir + scene::noise_name);
     scene::blend_id = LoadTexture(scene::asset_dir + scene::blend_name);
-
+    
+    scene::skybox_mesh = LoadMesh(scene::asset_dir + scene::skybox_mesh_name);
+    scene::skybox_tex_id = LoadSkybox(scene::asset_dir + scene::skybox_texture_name);
+    
     //====================TEXTURE ATTACHMENTS====================//
     glGenTextures(1, &scene::fbo_tex);
     glBindTexture(GL_TEXTURE_2D, scene::fbo_tex);
