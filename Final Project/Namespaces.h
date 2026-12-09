@@ -83,11 +83,12 @@ namespace UniformLocs
     int sign = 4;
     int PV = 5;
     int skybox_tex = 6;
+    int eye_w = 7;
 }
 
 namespace Uniforms
 {
     glm::mat4 PV;
-
+    glm::vec3 eye_w(0.0f, 0.75f, 1.25f); 
 }
 

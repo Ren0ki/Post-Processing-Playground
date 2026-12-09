@@ -1,9 +1,10 @@
 #version 430
 
-uniform samplerCube skybox_tex;
+//uniform samplerCube skybox_tex;
 
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
+layout(binding = 2) uniform samplerCube skybox_tex;
 
 layout(location = 1) uniform float time;
 layout(location = 2) uniform int pass;
@@ -28,8 +29,6 @@ in VertexData
    vec2 tex_coord;
    vec3 pw;      
    vec3 nw;  
-   vec3 p;
-   vec3 n;
 } inData;  
 
 //OUTS
@@ -64,7 +63,7 @@ vec4 bloom()
 {
 	vec4 b = vec4(0.0);
 	vec3 blur = vec3(0.0);
-	float glowFac = 2.5f;
+	float glowFac = 1.25f;
 
 	float weight[5] = float[] (0.2, 0.2, 0.12, 0.054, 0.016);
 	vec2 tex_offset = 1.0 / textureSize(fbo_tex, 0);
@@ -72,8 +71,8 @@ vec4 bloom()
 
 	for(int i = 1; i < 5; ++i)
 	{
-		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 3, 0.0)).rgb * weight[i] * glowFac;
-		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 3, 0.0)).rgb * weight[i];
+		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 1.5, 0.0)).rgb * weight[i] * glowFac;
+		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 1.5, 0.0)).rgb * weight[i];
 	}
 
 	b = vec4(blur, 1.0);
@@ -145,6 +144,12 @@ void main(void)
 
 	if(pass == 0)
 	{
+		fragColor = texture(skybox_tex, normalize(inData.pw));
+		//fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+	
+	}
+	if(pass == 1)
+	{
 		vec4 ktex = texture(null_tex, inData.tex_coord);
 
 		vec4 amb = ktex * La;
@@ -161,12 +166,12 @@ void main(void)
 
 		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		fragColor = texture(skybox_tex, normalize(inData.pw)) * 0.25 +  amb + diff + spec;
+		fragColor = texture(skybox_tex, normalize(inData.pw)) * 0.25 +  amb + diff + (spec * 0.65);
 
 		//fragColor =  amb + diff + spec;
 	}
 
-	if(pass == 1)
+	if(pass == 2)
 	{
 			if(mode == 0)
 			{

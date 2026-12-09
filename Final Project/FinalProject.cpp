@@ -75,7 +75,7 @@ void draw_gui(GLFWwindow* window)
 
     //TRANSLATION
     ImGui::Text("Translation");
-    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+    ImGui::SliderFloat("X Pos", &xPos_var, 1.0f, 1.0f);
     //ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
     //ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
     ImGui::Text(" ");
@@ -100,9 +100,6 @@ void draw_gui(GLFWwindow* window)
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
-    cout << scene::mode << endl;
-
 }
 
 void sound()
@@ -152,6 +149,8 @@ void skybox()
     //==================== SHADER ====================//
     glUseProgram(scene::shader);
 
+    //glUniform3fv(UniformLocs::eye_w, 1, glm::value_ptr(Uniforms::eye_w));
+    glUniform1i(UniformLocs::pass, 0);
     //SKYBOX VARS
     glm::mat4 Vsky = V;
     Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
@@ -162,6 +161,7 @@ void skybox()
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
     glUniform1i(UniformLocs::skybox_tex, 1);
+    glBindTextureUnit(1, scene::skybox_tex_id);
 
     //DEPTH MASK
     glDepthMask(GL_FALSE);
@@ -179,13 +179,15 @@ void display(GLFWwindow* window)
     glUseProgram(scene::shader);
 
     //====================MVP====================//
-    M = glm::translate(trans, glm::vec3(xPos_var, 0.0, -1.0)) *
+    M = glm::translate(trans, glm::vec3(xPos_var, -0.25, 0.0)) *
         glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) *
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
     P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
     //SceneData.PV = P * V;
     glm::mat4 PV = P * V;
+
+    skybox();
 
     //==================== TEXTURE ====================//
     glBindTextureUnit(0, scene::tex_id);
@@ -200,11 +202,9 @@ void display(GLFWwindow* window)
     glBindBuffer(GL_UNIFORM_BUFFER, 0);
 
     //==================== PASS 0 ====================//
-    glUniform1i(UniformLocs::pass, 0);
+    glUniform1i(UniformLocs::pass, 1);
     glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); // Render to FBO.
     glDrawBuffer(GL_COLOR_ATTACHMENT0); //Out variable in
-
-    skybox();
 
     //==================== FBO TEXTURE SIZE ====================//
     int tex_size[2];
@@ -221,7 +221,7 @@ void display(GLFWwindow* window)
     glDrawElements(GL_TRIANGLES, scene::mesh.mSubmesh[0].mNumIndices, GL_UNSIGNED_INT, 0);
 
     //==================== PASS 1 ====================//
-    glUniform1i(UniformLocs::pass, 1); //Pass 
+    glUniform1i(UniformLocs::pass, 2); //Pass 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glDrawBuffer(GL_BACK);
     glViewport(0, 0, window::size[0], window::size[1]);
@@ -398,7 +398,18 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
         vpY = static_cast<int>(heightDiff / 2.0f);
     }
 
+    window::size[0] = vpWidth;
+
+    window::size[1] = vpHeight;
+
+    window::size[1] += window::size[1] / 6;
+
     glViewport(vpX, vpY, vpWidth, vpHeight);
+}
+
+void mouse_cursor(GLFWwindow* window, double x, double y)
+{
+    std::cout << "cursor pos: " << x << ", " << y << std::endl;
 }
 
 //MAIN
@@ -426,6 +437,7 @@ int main(void)
     glfwSetKeyCallback(window, keyboard);
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwMakeContextCurrent(window);
+    glfwSetCursorPosCallback(window, mouse_cursor);
 
     //==================== SFX ====================//
     sound();
@@ -477,9 +489,6 @@ int main(void)
 
         currPos = xPos_var;
         deltaPos = currPos - lastPos;
-        cout << "CURR: " << currPos << endl;
-        cout << "LAST: " << lastPos << endl;
-        cout << "DELTA: " << deltaPos << endl;
 
         if (deltaPos < 0)
         {
@@ -495,21 +504,6 @@ int main(void)
         {
             glUniform1i(UniformLocs::sign, 2);
         }
-
-        ////==================== MOMENTUM =====
-        //cout << "2CURR: " << currPos << endl;
-        //cout << "2LAST: " << lastPos << endl;
-        //cout << "2DELTA: " << deltaPos << endl;
-
-        //if (deltaTime > 0)
-        //{
-        //    acc = 2 * (deltaPos - speed * deltaTime) / (deltaTime * deltaTime);
-        //    cout << "ACC: " << acc << endl;
-        //    speed = 0;//(mass * acc * deltaTime + speed) * friction;
-        //    cout << "SPEED: " << speed << endl;
-        //    xPos_var += mass * acc / 2 * deltaTime * deltaTime + speed * deltaTime;
-        //    cout << "X: " << xPos_var << endl;
-        //}
 
         lastPos = currPos;
 

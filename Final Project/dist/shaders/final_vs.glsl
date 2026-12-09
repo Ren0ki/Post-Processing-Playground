@@ -21,8 +21,7 @@ out VertexData
 	vec2 tex_coord;
 	vec3 pw;
 	vec3 nw;
-	vec3 p;
-	vec3 n;
+
 } outData;
 
 const vec4 quad[4] = vec4[] (vec4(-1.0, 1.0, 0.0, 1.0), 
@@ -34,18 +33,20 @@ void main(void)
 
 	if(pass == 0)
 	{
-	   gl_Position = PV * M*vec4(pos_attrib, 1.0); //clip coordinates transform vertices and send result into pipeline
-	   outData.tex_coord = tex_coord_attrib;           //send tex_coord to fragment shader
-       outData.pw = vec3(M * vec4(pos_attrib, 1.0));		//world-space vertex position
-	   outData.nw = vec3(M * vec4(normal_attrib, 0.0));	//world-space normal vector
+		gl_Position = PV*vec4(pos_attrib, 1.0);
+		outData.pw = pos_attrib.xyz; //world-space vert
 	}
 	if(pass == 1)
 	{
+	   gl_Position = PV * M*vec4(pos_attrib, 1.0); 
+	   outData.tex_coord = tex_coord_attrib;           
+       outData.pw = vec3(M * vec4(pos_attrib, 1.0));		//world-space vert
+	   outData.nw = vec3(M * vec4(normal_attrib, 0.0));	//world-space norm
+	}
+	if(pass == 2)
+	{
 		gl_Position = quad[ gl_VertexID ];
 		outData.tex_coord = 0.5*(quad[ gl_VertexID ].xy + vec2(1.0)); 
-		outData.p = vec3(M*vec4(pos_attrib, 1.0));	
-		outData.n = vec3(M*vec4(normal_attrib, 0.0));
-		
 	}
 
 }
