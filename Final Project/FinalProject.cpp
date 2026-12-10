@@ -75,24 +75,46 @@ void draw_gui(GLFWwindow* window)
 
     //TRANSLATION
     ImGui::Text("Translation");
-    ImGui::SliderFloat("X Pos", &xPos_var, 1.0f, 1.0f);
-    //ImGui::SliderFloat("Y Pos", &yPos_var, -1.0f, 1.0f);
-    //ImGui::SliderFloat("Z Pos", &zPos_var, -1.0f, 1.0f);
+    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+
     ImGui::Text(" ");
 
     //====================EFFECTS====================//
     ImGui::Text("Effects");
-    //NO EFFECT
-    ImGui::RadioButton("Disable Effects", &scene::mode, 0); ImGui::SameLine();
-    //CHROMATIC ABERRATION
-    ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
-    //BLOOM
-    ImGui::RadioButton("Bloom", &scene::mode, 2);
+
+    bool playing;
+
+    ImGui::RadioButton("Disable Effects", &scene::mode, 0);
+
+    if (ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1))
+    {
+        playing = true;
+        PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
+        playing = false;
+    }
+    if (ImGui::RadioButton("Bloom", &scene::mode, 2))
+    {
+        playing = true;
+        PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
+        playing = false;
+    }
+
     //ImGui::RadioButton("Depth of Field", &scene::mode, 4);
-    //MOTION BLUR
-    ImGui::RadioButton("Motion Blur", &scene::mode, 5);
-    //NO MUSIC
-    //ImGui::RadioButton("Disable Music", &scene::mode, 6);
+    if (ImGui::RadioButton("Motion Blur", &scene::mode, 5))
+    {
+            if (UniformLocs::sign > 0 || UniformLocs::sign < 0)
+            {
+                cout << "SIGN CHANGE" << endl;
+                //PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+            }
+    }
+ 
+    if (ImGui::RadioButton("Disable Music", &scene::mode, 6))
+    {
+        PlaySound(NULL, 0, 0);
+    }
+
+    //sound();
 
     glUniform1i(UniformLocs::mode, scene::mode);
 
@@ -104,71 +126,46 @@ void draw_gui(GLFWwindow* window)
 
 void sound()
 {
-    switch (scene::mode)
+
+    if (scene::mode == 3)
     {
-    case 0:
-        PlaySound(NULL, 0, 0);
-        //PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
-        PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
-        cout << scene::mode << endl;
-        break;
-
-    case 1:
-        PlaySound(NULL, 0, 0);
-        PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
-        cout << scene::mode << endl;
-        break;
-
-    case 2:
-        PlaySound(NULL, 0, 0);
-        PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
-        cout << scene::mode << endl;
-        break;
-
-    case 3:
         PlaySound(NULL, 0, 0);
         PlaySound(scene::noise_sound, NULL, SND_FILENAME | SND_ASYNC);
         cout << scene::mode << endl;
-        break;
+    }
 
-    case 4:
+    if (scene::mode == 4)
+    {
         PlaySound(NULL, 0, 0);
         PlaySound(scene::depth_sound, NULL, SND_FILENAME | SND_ASYNC);
         cout << scene::mode << endl;
-        break;
-
     }
+
 
     //lastSound = currSound;
 }
-
-void skybox()
-{
-    glClear(GL_DEPTH_BUFFER_BIT);
-
-    //==================== SHADER ====================//
-    glUseProgram(scene::shader);
-
-    //glUniform3fv(UniformLocs::eye_w, 1, glm::value_ptr(Uniforms::eye_w));
-    glUniform1i(UniformLocs::pass, 0);
-    //SKYBOX VARS
-    glm::mat4 Vsky = V;
-    Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
-    glm::mat4 PVsky = P * Vsky;
-    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PVsky));
-
-    //BIND SKYBOX
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
-    glUniform1i(UniformLocs::skybox_tex, 1);
-    glBindTextureUnit(1, scene::skybox_tex_id);
-
-    //DEPTH MASK
-    glDepthMask(GL_FALSE);
-    glBindVertexArray(scene::skybox_mesh.mVao);
-    scene::skybox_mesh.DrawMesh();
-    glDepthMask(GL_TRUE);
-}
+//
+//void skybox()
+//{
+//    glClear(GL_DEPTH_BUFFER_BIT);
+//
+//    //==================== SHADER ====================//
+//    glUniform1i(UniformLocs::pass, 0);
+//    glm::mat4 Vsky = V;
+//    Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
+//    glm::mat4 PVsky = P * Vsky;
+//    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PVsky));
+//
+//    //Bind skybox texture to unit 1
+//    glActiveTexture(GL_TEXTURE1);
+//    glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
+//    glUniform1i(UniformLocs::skybox_tex, 1); // we bound our texture to texture unit 1
+//
+//    glDepthMask(GL_FALSE);
+//    glBindVertexArray(scene::skybox_mesh.mVao);
+//    scene::skybox_mesh.DrawMesh();
+//    glDepthMask(GL_TRUE);
+//}
 
 //DISPLAY
 void display(GLFWwindow* window)
@@ -187,7 +184,26 @@ void display(GLFWwindow* window)
     //SceneData.PV = P * V;
     glm::mat4 PV = P * V;
 
-    skybox();
+    glClear(GL_DEPTH_BUFFER_BIT);
+
+    //==================== SHADER ====================//
+    glUniform1i(UniformLocs::pass, 0);
+    glm::mat4 Vsky = V;
+    Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
+    glm::mat4 PVsky = P * Vsky;
+    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PVsky));
+
+    //Bind skybox texture to unit 1
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
+    glUniform1i(UniformLocs::skybox_tex, 1); // we bound our texture to texture unit 1
+
+    glDepthMask(GL_FALSE);
+    glBindVertexArray(scene::skybox_mesh.mVao);
+    scene::skybox_mesh.DrawMesh();
+    glDepthMask(GL_TRUE);
+
+    //skybox();
 
     //==================== TEXTURE ====================//
     glBindTextureUnit(0, scene::tex_id);
@@ -201,7 +217,7 @@ void display(GLFWwindow* window)
     glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(SceneData), &SceneData);
     glBindBuffer(GL_UNIFORM_BUFFER, 0);
 
-    //==================== PASS 0 ====================//
+    //==================== PASS 1 ====================//
     glUniform1i(UniformLocs::pass, 1);
     glBindFramebuffer(GL_FRAMEBUFFER, scene::fbo); // Render to FBO.
     glDrawBuffer(GL_COLOR_ATTACHMENT0); //Out variable in
@@ -220,7 +236,7 @@ void display(GLFWwindow* window)
     glBindVertexArray(scene::mesh.mVao);
     glDrawElements(GL_TRIANGLES, scene::mesh.mSubmesh[0].mNumIndices, GL_UNSIGNED_INT, 0);
 
-    //==================== PASS 1 ====================//
+    //==================== PASS 2 ====================//
     glUniform1i(UniformLocs::pass, 2); //Pass 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glDrawBuffer(GL_BACK);
@@ -244,11 +260,6 @@ void idle()
         glUniform1f(time_loc, time_sec);
     }
 
-    //float sign_loc = glGetUniformLocation(scene::shader, "sign");
-    //if (sign_var != -1)
-    //{
-    //    glUniform1f(sign_loc, sign_var);
-    //}
 
 }
 
@@ -409,13 +420,15 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 
 void mouse_cursor(GLFWwindow* window, double x, double y)
 {
-    std::cout << "cursor pos: " << x << ", " << y << std::endl;
+    //std::cout << "cursor pos: " << x << ", " << y << std::endl;
 }
 
 //MAIN
 int main(void)
 {
     GLFWwindow* window;
+
+    sound();
 
     if (!glfwInit())
     {
@@ -440,7 +453,7 @@ int main(void)
     glfwSetCursorPosCallback(window, mouse_cursor);
 
     //==================== SFX ====================//
-    sound();
+    //sound();
 
     //==================== INIT ====================//
     init();

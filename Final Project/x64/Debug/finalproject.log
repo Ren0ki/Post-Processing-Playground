@@ -5,17 +5,17 @@ C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(1
       C:\Users\conta\Downloads\CGT52000\include\GLFW\glfw3.h(123,11):
       see previous definition of 'APIENTRY'
   
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(371,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(372,16): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(386,40): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(387,24): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(394,19): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(395,37): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(401,23): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(403,23): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(407,35): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(407,26): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(480,21): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(382,15): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(383,16): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(397,40): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(398,24): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(405,19): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(406,37): warning C4244: '=': conversion from 'int' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(412,23): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(414,23): warning C4244: '=': conversion from 'float' to 'int', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(418,35): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(418,26): warning C4244: 'argument': conversion from 'float' to 'GLsizei', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(493,21): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   finalproject.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   1 File(s) copied

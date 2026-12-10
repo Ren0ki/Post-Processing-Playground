@@ -4,7 +4,7 @@
 
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
-layout(binding = 2) uniform samplerCube skybox_tex;
+layout(binding = 1) uniform samplerCube skybox_tex;
 
 layout(location = 1) uniform float time;
 layout(location = 2) uniform int pass;
@@ -72,7 +72,7 @@ vec4 bloom()
 	for(int i = 1; i < 5; ++i)
 	{
 		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 1.5, 0.0)).rgb * weight[i] * glowFac;
-		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 1.5, 0.0)).rgb * weight[i];
+		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 1.25, 0.0)).rgb * weight[i];
 	}
 
 	b = vec4(blur, 1.0);
@@ -114,6 +114,15 @@ vec4 motion()
 
 	}
 
+	else if(sign != 0 && sign != 1)
+	{
+	
+		for(int i = 1; i < 5; ++i)
+		{
+			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
+		}
+	}
+
 	else
 	{
 		if(last == 0)
@@ -121,7 +130,7 @@ vec4 motion()
 			for(int i = 5; i < 0; --i)
 			{
 				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
-				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
 			}
 		}
 
@@ -130,7 +139,7 @@ vec4 motion()
 			for(int i = 5; i < 0; --i)
 			{
 				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
-				frames += texture(fbo_tex, inData.tex_coord).rgb * weight[i] * glowFac;
+				frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
 			}
 		}
 	}
@@ -144,8 +153,8 @@ void main(void)
 
 	if(pass == 0)
 	{
-		fragColor = texture(skybox_tex, normalize(inData.pw));
-		//fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+		//fragColor = texture(skybox_tex, normalize(inData.pw));
+		fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
 	
 	}
 	if(pass == 1)
