@@ -2,6 +2,8 @@
 
 //uniform samplerCube skybox_tex;
 
+uniform float crystal;
+
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
 layout(binding = 1) uniform samplerCube skybox_tex;
@@ -166,8 +168,6 @@ void main(void)
 	if(pass == 0)
 	{
 		fragColor = texture(skybox_tex, normalize(inData.pw));
-		//fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
-	
 	}
 	if(pass == 1)
 	{
@@ -187,9 +187,8 @@ void main(void)
 
 		vec4 spec = atten * Ls * pow(max(0.0, dot(rw, vw)), 0.5);
 
-		fragColor = texture(skybox_tex, normalize(inData.pw)) * 0.25 +  amb + diff + (spec * 0.65);
+		fragColor = texture(skybox_tex, normalize(inData.pw)) * crystal +  amb + diff + (spec * 0.65);
 
-		//fragColor =  amb + diff + spec;
 	}
 
 	if(pass == 2)

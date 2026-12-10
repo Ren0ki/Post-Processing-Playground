@@ -16,6 +16,7 @@ extern float zPos_var = 0.001f;
 extern float scale = 1.0f;
 extern float vpWidth = 1024;
 extern float vpHeight = 512;
+extern float crystal_var = 0.25f;
 
 
 //STATIC FLOATS
@@ -52,6 +53,7 @@ extern bool noise = false;
 extern bool bloom = false;
 extern bool disabled = false;
 extern bool isGrav = false;
+extern bool music = true;
 
 //GRAVITY
 float gravity = -0.98f;

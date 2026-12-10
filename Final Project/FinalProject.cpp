@@ -28,6 +28,20 @@
 
 using namespace std;
 
+void sound()
+{
+    switch (scene::mode)
+    {
+    case 0:
+        if (music)
+        {
+            PlaySound(NULL, 0, 0);
+            PlaySound(scene::bg_sound, NULL, SND_FILENAME | SND_ASYNC);
+        }
+        break;
+    }
+}
+
 
 void draw_gui(GLFWwindow* window)
 {
@@ -102,11 +116,7 @@ void draw_gui(GLFWwindow* window)
         scene::mode == 0;
     }
 
-    if (ImGui::RadioButton("Disable Music", &scene::mode, 7))
-    {
-        PlaySound(NULL, 0, 0);
-    }
-    //checkbox for music
+    ImGui::SliderFloat("Crystal Ball", &crystal_var, 0.0f, 0.5f);
 
     glUniform1i(UniformLocs::mode, scene::mode);
 
@@ -114,7 +124,6 @@ void draw_gui(GLFWwindow* window)
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
-
 
 //DISPLAY
 void display(GLFWwindow* window)
@@ -125,7 +134,6 @@ void display(GLFWwindow* window)
     glUseProgram(scene::shader);
 
     //====================MVP====================//
-
     float r;
 
     if (autoFlag)
@@ -137,12 +145,12 @@ void display(GLFWwindow* window)
         r = angle;
 
     }
+
     M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, 0.0)) *
         glm::rotate(r, glm::vec3(0.0f, 1.0f, 0.0f)) *
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
     P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
-    //SceneData.PV = P * V;
     glm::mat4 PV = P * V;
 
     glClear(GL_DEPTH_BUFFER_BIT);
@@ -222,6 +230,11 @@ void idle()
         glUniform1f(time_loc, time_sec);
     }
 
+    int crystal_loc = glGetUniformLocation(scene::shader, "crystal");
+    if (crystal_loc != -1)
+    {
+        glUniform1f(crystal_loc, crystal_var);
+    }
 
 }
 
@@ -366,6 +379,8 @@ int main(void)
     glfwSetKeyCallback(window, keyboard);
     glfwMakeContextCurrent(window);
     glfwSetCursorPosCallback(window, mouse_cursor);
+
+    sound();
 
     //==================== SFX ====================//
     //sound();

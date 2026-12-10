@@ -9,7 +9,7 @@ using namespace std;
 namespace window
 {
     const char* const title = "glagman PostProcessingPlayground";
-    int size[2] = { 1024, 512 };
+    int size[2] = { 2048, 1024 };
     float clear_color[4] = { 0.90f, 0.90f, 0.95f, 1.0f };
 }
 
@@ -84,7 +84,6 @@ namespace UniformLocs
     int PV = 5;
     int skybox_tex = 6;
     int eye_w = 7;
-    float deltaTime = 8;
 }
 
 namespace Uniforms
