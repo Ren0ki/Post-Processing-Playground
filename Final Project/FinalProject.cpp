@@ -12,7 +12,6 @@
 
 #include <iostream>
 #include <sstream>
-#include <fstream>
 
 #include "DebugCallback.h"
 #include "InitShader.h"  
@@ -50,7 +49,12 @@ void draw_gui(GLFWwindow* window)
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
+    //ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.79f, 0.62f, 0.85f, 1.0f));
+    //ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.79f, 0.62f, 0.85f, 1.0f));
+
     ImGui::Begin("GUI");
+
+    //ImGui::PopStyleColor(2);
 
     //====================PERMS====================//
     ImGui::Text(" ");

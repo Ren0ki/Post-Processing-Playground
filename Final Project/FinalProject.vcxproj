@@ -166,13 +166,10 @@ xcopy /Y "$(ProjectDir)assets\*" "$(ProjectDir)dist\assets\"</Command>
     <ClCompile Include="..\imgui-master\imgui_tables.cpp" />
     <ClCompile Include="..\imgui-master\imgui_widgets.cpp" />
     <ClCompile Include="DebugCallback.cpp" />
-    <ClCompile Include="gui.cpp" />
     <ClCompile Include="InitShader.cpp" />
     <ClCompile Include="FinalProject.cpp" />
     <ClCompile Include="LoadMesh.cpp" />
     <ClCompile Include="LoadTexture.cpp" />
-    <ClCompile Include="miniaudio.c" />
-    <ClCompile Include="Sound.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\imgui-master\backends\imgui_impl_glfw.h" />
@@ -182,13 +179,10 @@ xcopy /Y "$(ProjectDir)assets\*" "$(ProjectDir)dist\assets\"</Command>
     <ClInclude Include="..\imgui-master\imgui_internal.h" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="DebugCallback.h" />
-    <ClInclude Include="gui.h" />
     <ClInclude Include="InitShader.h" />
     <ClInclude Include="LoadMesh.h" />
     <ClInclude Include="LoadTexture.h" />
-    <ClInclude Include="miniaudio.h" />
     <ClInclude Include="Namespaces.h" />
-    <ClInclude Include="Sound.h" />
     <ClInclude Include="Structs.h" />
   </ItemGroup>
   <ItemGroup>
