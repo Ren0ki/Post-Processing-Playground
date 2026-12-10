@@ -45,16 +45,25 @@ void sound()
 void draw_gui(GLFWwindow* window)
 {
     //Begin ImGui Frame
+    ImGui::StyleColorsClassic();
+    ImGuiStyle& style = ImGui::GetStyle();
+    style.WindowRounding = 10.0f;
+    style.FrameRounding = 6.0f;
+
+    style.Colors[ImGuiCol_WindowBg] = ImVec4(0.075f, 0.01f, 0.1f, 1.0f);
+    style.Colors[ImGuiCol_TitleBg] = ImVec4(0.55f, 0.067f, 0.28f, 1.00f);
+    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(0.55f, 0.067f, 0.28f, 1.00f);
+
+
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
 
     //ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.79f, 0.62f, 0.85f, 1.0f));
-    //ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.79f, 0.62f, 0.85f, 1.0f));
+    //ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, ImVec2(10.0f, 6.0f));
 
     ImGui::Begin("GUI");
 
-    //ImGui::PopStyleColor(2);
 
     //====================PERMS====================//
     ImGui::Text(" ");
