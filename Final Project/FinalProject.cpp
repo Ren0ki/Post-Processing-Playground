@@ -86,8 +86,15 @@ void draw_gui(GLFWwindow* window)
     ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
     ImGui::RadioButton("Bloom", &scene::mode, 2);
     ImGui::RadioButton("Motion Blur", &scene::mode, 5);
+
+    ImGui::Text(" ");
+    ImGui::Text("Extras");
+
+    static bool grav = true;
+
+    ImGui::RadioButton("Gravity", &scene::mode, 6);
  
-    if (ImGui::RadioButton("Disable Music", &scene::mode, 6))
+    if (ImGui::RadioButton("Disable Music", &scene::mode, 7))
     {
         PlaySound(NULL, 0, 0);
     }
@@ -110,7 +117,7 @@ void display(GLFWwindow* window)
     glUseProgram(scene::shader);
 
     //====================MVP====================//
-    M = glm::translate(trans, glm::vec3(xPos_var, -0.25, 0.0)) *
+    M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, 0.0)) *
         glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) *
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
@@ -403,10 +410,7 @@ int main(void)
     float deltaPos = 0;
     float lastDir = 0;
     float currDir = 0;
-    float mass = 5;
-    float acc = 0;
-    float speed = 0;
-    float friction = 2.0;
+ 
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
@@ -419,7 +423,7 @@ int main(void)
 
         if (!autoFlag)
         {
-            deltaTime = 0;
+            angle = angle;
         }
         else
         {
@@ -439,44 +443,30 @@ int main(void)
         if (deltaPos < 0)
         {
             glUniform1i(UniformLocs::sign, 0);
-            currSign = 0;
-            cout << UniformLocs::sign << endl;
         }
         else if (deltaPos > 0)
         {
             glUniform1i(UniformLocs::sign, 1);
-            currSign = 1;
-            cout << UniformLocs::sign << endl;
         }
         else
         {
             glUniform1i(UniformLocs::sign, 2);
-            currSign = 2;
         }
 
         lastPos = currPos;
 
-        //if (currSign == 0)
-        //{
-        //    if (lastSign)
-        //    {
-        //        PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
-        //        cout << "SOUND!" << endl;
-        //    }
-        //    lastSign = 0;
-        //    cout << UniformLocs::sign << endl;
-        //}
+        //==================== GRAVITY ====================//
 
-        //if (currSign == 1)
-        //{
-        //    if (!lastSign)
-        //    {
-        //        PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
-
-        //    }
-        //    lastSign = 1;
-        //    cout << UniformLocs::sign << endl;
-        //}
+        if (scene::mode == 6)
+        {
+            if (yPos_var <= 5.0f)
+            {
+                vy += gravity * deltaTime / 150;
+                cout << deltaTime << endl;
+                yPos_var += vy * deltaTime / 150;
+                
+            }
+        }
 
         display(window);
         glfwPollEvents();
