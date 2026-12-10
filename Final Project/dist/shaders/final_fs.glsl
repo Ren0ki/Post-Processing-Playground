@@ -153,8 +153,8 @@ void main(void)
 
 	if(pass == 0)
 	{
-		//fragColor = texture(skybox_tex, normalize(inData.pw));
-		fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
+		fragColor = texture(skybox_tex, normalize(inData.pw));
+		//fragColor = vec4(1.0f, 0.0f, 0.0f, 1.0f);
 	
 	}
 	if(pass == 1)

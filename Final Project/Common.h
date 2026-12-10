@@ -28,6 +28,8 @@ extern int currPos = 0;
 extern int lastPos = 0;
 extern int deltaPos = 0;
 extern int sign_var = 0;
+extern int lastSign = 0;
+extern int currSign = 0;
 
 //DOUBLES
 double currTime = 0;

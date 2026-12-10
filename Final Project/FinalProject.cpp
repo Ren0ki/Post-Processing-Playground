@@ -82,54 +82,16 @@ void draw_gui(GLFWwindow* window)
     //====================EFFECTS====================//
     ImGui::Text("Effects");
 
-    bool playing;
-
     ImGui::RadioButton("Disable Effects", &scene::mode, 0);
-
-    if (ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1))
-    {
-        playing = true;
-        PlaySound(scene::chrom_sound, NULL, SND_FILENAME | SND_ASYNC);
-        playing = false;
-    }
-    if (ImGui::RadioButton("Bloom", &scene::mode, 2))
-    {
-        playing = true;
-        PlaySound(scene::bloom_sound, NULL, SND_FILENAME | SND_ASYNC);
-        playing = false;
-    }
-
-    int lastSign = 0;
-    
-    //ImGui::RadioButton("Depth of Field", &scene::mode, 4);
-    if (ImGui::RadioButton("Motion Blur", &scene::mode, 5))
-    {
-        if (UniformLocs::sign == 0)
-        {
-            if (lastSign)
-            {
-                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
-            }
-            lastSign = 0;
-            cout << UniformLocs::sign << endl;
-        }
-        
-        if (UniformLocs::sign == 1)
-        {
-            if (!lastSign)
-            {
-                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
-            }
-            lastSign = 1;
-            cout << UniformLocs::sign << endl;
-        }
-
-    }
+    ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
+    ImGui::RadioButton("Bloom", &scene::mode, 2);
+    ImGui::RadioButton("Motion Blur", &scene::mode, 5);
  
     if (ImGui::RadioButton("Disable Music", &scene::mode, 6))
     {
         PlaySound(NULL, 0, 0);
     }
+    //checkbox for music
 
     glUniform1i(UniformLocs::mode, scene::mode);
 
@@ -138,29 +100,6 @@ void draw_gui(GLFWwindow* window)
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-
-//
-//void skybox()
-//{
-//    glClear(GL_DEPTH_BUFFER_BIT);
-//
-//    //==================== SHADER ====================//
-//    glUniform1i(UniformLocs::pass, 0);
-//    glm::mat4 Vsky = V;
-//    Vsky[3] = glm::vec4(0.0f, 0.0f, 0.0f, 1.0f);
-//    glm::mat4 PVsky = P * Vsky;
-//    glUniformMatrix4fv(UniformLocs::PV, 1, false, glm::value_ptr(PVsky));
-//
-//    //Bind skybox texture to unit 1
-//    glActiveTexture(GL_TEXTURE1);
-//    glBindTexture(GL_TEXTURE_CUBE_MAP, scene::skybox_tex_id);
-//    glUniform1i(UniformLocs::skybox_tex, 1); // we bound our texture to texture unit 1
-//
-//    glDepthMask(GL_FALSE);
-//    glBindVertexArray(scene::skybox_mesh.mVao);
-//    scene::skybox_mesh.DrawMesh();
-//    glDepthMask(GL_TRUE);
-//}
 
 //DISPLAY
 void display(GLFWwindow* window)
@@ -197,6 +136,7 @@ void display(GLFWwindow* window)
     glBindVertexArray(scene::skybox_mesh.mVao);
     scene::skybox_mesh.DrawMesh();
     glDepthMask(GL_TRUE);
+    glEnable(GL_DEPTH_TEST);
 
     //skybox();
 
@@ -467,8 +407,6 @@ int main(void)
     float acc = 0;
     float speed = 0;
     float friction = 2.0;
-    int lastSign = 0;
-    int currSign = 0;
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
@@ -518,27 +456,27 @@ int main(void)
 
         lastPos = currPos;
 
-        if (currSign == 0)
-        {
-            if (lastSign)
-            {
-                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
-                cout << "SOUND!" << endl;
-            }
-            lastSign = 0;
-            cout << UniformLocs::sign << endl;
-        }
+        //if (currSign == 0)
+        //{
+        //    if (lastSign)
+        //    {
+        //        PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+        //        cout << "SOUND!" << endl;
+        //    }
+        //    lastSign = 0;
+        //    cout << UniformLocs::sign << endl;
+        //}
 
-        if (currSign == 1)
-        {
-            if (!lastSign)
-            {
-                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+        //if (currSign == 1)
+        //{
+        //    if (!lastSign)
+        //    {
+        //        PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
 
-            }
-            lastSign = 1;
-            cout << UniformLocs::sign << endl;
-        }
+        //    }
+        //    lastSign = 1;
+        //    cout << UniformLocs::sign << endl;
+        //}
 
         display(window);
         glfwPollEvents();
