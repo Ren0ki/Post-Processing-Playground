@@ -99,14 +99,31 @@ void draw_gui(GLFWwindow* window)
         playing = false;
     }
 
+    int lastSign = 0;
+    
     //ImGui::RadioButton("Depth of Field", &scene::mode, 4);
     if (ImGui::RadioButton("Motion Blur", &scene::mode, 5))
     {
-            if (UniformLocs::sign > 0 || UniformLocs::sign < 0)
+        if (UniformLocs::sign == 0)
+        {
+            if (lastSign)
             {
-                cout << "SIGN CHANGE" << endl;
-                //PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
             }
+            lastSign = 0;
+            cout << UniformLocs::sign << endl;
+        }
+        
+        if (UniformLocs::sign == 1)
+        {
+            if (!lastSign)
+            {
+                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+            }
+            lastSign = 1;
+            cout << UniformLocs::sign << endl;
+        }
+
     }
  
     if (ImGui::RadioButton("Disable Music", &scene::mode, 6))
@@ -114,36 +131,14 @@ void draw_gui(GLFWwindow* window)
         PlaySound(NULL, 0, 0);
     }
 
-    //sound();
-
     glUniform1i(UniformLocs::mode, scene::mode);
 
     ImGui::End();
-
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-void sound()
-{
 
-    if (scene::mode == 3)
-    {
-        PlaySound(NULL, 0, 0);
-        PlaySound(scene::noise_sound, NULL, SND_FILENAME | SND_ASYNC);
-        cout << scene::mode << endl;
-    }
-
-    if (scene::mode == 4)
-    {
-        PlaySound(NULL, 0, 0);
-        PlaySound(scene::depth_sound, NULL, SND_FILENAME | SND_ASYNC);
-        cout << scene::mode << endl;
-    }
-
-
-    //lastSound = currSound;
-}
 //
 //void skybox()
 //{
@@ -428,8 +423,6 @@ int main(void)
 {
     GLFWwindow* window;
 
-    sound();
-
     if (!glfwInit())
     {
         return -1;
@@ -474,6 +467,8 @@ int main(void)
     float acc = 0;
     float speed = 0;
     float friction = 2.0;
+    int lastSign = 0;
+    int currSign = 0;
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
@@ -506,19 +501,44 @@ int main(void)
         if (deltaPos < 0)
         {
             glUniform1i(UniformLocs::sign, 0);
-            cout << "NEGATIVE" << endl;
+            currSign = 0;
+            cout << UniformLocs::sign << endl;
         }
         else if (deltaPos > 0)
         {
             glUniform1i(UniformLocs::sign, 1);
-            cout << "POSITIVE" << endl;
+            currSign = 1;
+            cout << UniformLocs::sign << endl;
         }
         else
         {
             glUniform1i(UniformLocs::sign, 2);
+            currSign = 2;
         }
 
         lastPos = currPos;
+
+        if (currSign == 0)
+        {
+            if (lastSign)
+            {
+                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+                cout << "SOUND!" << endl;
+            }
+            lastSign = 0;
+            cout << UniformLocs::sign << endl;
+        }
+
+        if (currSign == 1)
+        {
+            if (!lastSign)
+            {
+                PlaySound(scene::pos_sound, NULL, SND_FILENAME | SND_ASYNC);
+
+            }
+            lastSign = 1;
+            cout << UniformLocs::sign << endl;
+        }
 
         display(window);
         glfwPollEvents();
