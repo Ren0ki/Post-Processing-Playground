@@ -10,7 +10,7 @@ extern int autoFlag = 0;
 extern float aspect;
 extern float angle = 0.0f;
 extern float autoAngle = 0.0f;
-extern float xPos_var = 0.001f;
+extern float xPos_var = 0.01f;
 extern float yPos_var = -0.25f;
 extern float zPos_var = 0.001f;
 extern float scale = 1.0f;

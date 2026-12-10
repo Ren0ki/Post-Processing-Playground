@@ -5,16 +5,16 @@ C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(1
       C:\Users\conta\Downloads\CGT52000\include\GLFW\glfw3.h(123,11):
       see previous definition of 'APIENTRY'
   
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(115,51): warning C4305: 'argument': truncation from 'double' to 'float'
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(115,43): warning C4305: 'argument': truncation from 'double' to 'float'
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(116,50): warning C4305: 'argument': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(116,51): warning C4305: 'argument': truncation from 'double' to 'float'
 C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(116,43): warning C4305: 'argument': truncation from 'double' to 'float'
 C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(117,50): warning C4305: 'argument': truncation from 'double' to 'float'
 C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(117,43): warning C4305: 'argument': truncation from 'double' to 'float'
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(138,21): warning C4553: '==': result of expression not used; did you intend '='?
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(475,25): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(524,47): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(525,48): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(118,50): warning C4305: 'argument': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(118,43): warning C4305: 'argument': truncation from 'double' to 'float'
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(137,21): warning C4553: '==': result of expression not used; did you intend '='?
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(474,25): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(523,47): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(524,48): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
   finalproject.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   1 File(s) copied

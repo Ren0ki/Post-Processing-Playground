@@ -9,7 +9,7 @@ using namespace std;
 namespace window
 {
     const char* const title = "glagman PostProcessingPlayground";
-    int size[2] = { 2048, 1024 };
+    int size[2] = { 3072, 1536 };
     float clear_color[4] = { 0.90f, 0.90f, 0.95f, 1.0f };
 }
 

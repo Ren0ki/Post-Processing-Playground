@@ -50,17 +50,14 @@ void draw_gui(GLFWwindow* window)
     style.WindowRounding = 10.0f;
     style.FrameRounding = 6.0f;
 
-    style.Colors[ImGuiCol_WindowBg] = ImVec4(0.075f, 0.01f, 0.1f, 1.0f);
-    style.Colors[ImGuiCol_TitleBg] = ImVec4(0.55f, 0.067f, 0.28f, 1.00f);
-    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(0.55f, 0.067f, 0.28f, 1.00f);
-
+    style.Colors[ImGuiCol_WindowBg] = ImVec4(0.075f, 0.01f, 0.1f, 0.75f);
+    style.Colors[ImGuiCol_TitleBg] = ImVec4(0.55f, 0.067f, 0.28f, 1.0f);
+    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(0.55f, 0.067f, 0.28f, 1.0f);
+    style.Colors[ImGuiCol_FrameBg] = ImVec4(0.0f, 0.0f, 0.0f, 1.0f);
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplGlfw_NewFrame();
     ImGui::NewFrame();
-
-    //ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.79f, 0.62f, 0.85f, 1.0f));
-    //ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, ImVec2(10.0f, 6.0f));
 
     ImGui::Begin("GUI");
 
@@ -92,36 +89,38 @@ void draw_gui(GLFWwindow* window)
         xPos_var = 0.001f;
         yPos_var = -0.25f;
         isGrav = false;
+        crystal_var = 0.25f;
+        bloom_var = 1.5f;
+        b_var = 0.01f;
+        g_var = -0.001f;
+        r_var = 0.0f;
+        motion_var = 30.0f;
     }
     ImGui::Text(" ");
 
     //====================POSITIONING====================//
     ImGui::Text("Positioning");
-    //ROTATION
     ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
+    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
     ImGui::Text(" ");
 
     //====================EFFECTS====================//
     ImGui::Text("Effects");
-
     ImGui::RadioButton("Disable Effects", &scene::mode, 0);
     ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
     ImGui::RadioButton("Bloom", &scene::mode, 2);
     ImGui::RadioButton("Motion Blur", &scene::mode, 5);
-
-    //ImGui::Text("Adjustments");
-    //ImGui::SliderFloat("Aberration Intensity", &scene::mode, 1);
     ImGui::Text(" ");
+
+    ImGui::Text("Adjustments");
     ImGui::SliderFloat("R Shift", &r_var, -0.025, 0.025);
     ImGui::SliderFloat("G Shift", &g_var, -0.05, 0.05);
     ImGui::SliderFloat("B Shift", &b_var, -0.05, 0.05);
 
     ImGui::Text(" ");
     ImGui::SliderFloat("Focal Shift", &bloom_var, 0.5f, 2.5f);
-    //ImGui::SliderFloat("Motion Blur Length", &scene::mode, 5);
 
     ImGui::Text(" ");
-    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
     ImGui::SliderFloat("Motion Blur Length", &motion_var, 10.0f, 50.0f);
 
     ImGui::Text(" ");
@@ -521,8 +520,8 @@ int main(void)
             else if (yPos_var <= 5.0f)
             {
               
-                    vy += gravity * deltaTime / 150;
-                    yPos_var += vy * deltaTime / 150;
+                    vy += gravity * deltaTime / 50;
+                    yPos_var += vy * deltaTime / 50;
                 
             }
         }
