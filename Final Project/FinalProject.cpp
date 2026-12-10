@@ -101,12 +101,6 @@ void draw_gui(GLFWwindow* window)
     ImGui::SliderFloat("Rotation angle", &angle, -glm::pi<float>(), +glm::pi<float>());
     ImGui::Text(" ");
 
-    //TRANSLATION
-    ImGui::Text("Translation");
-    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
-
-    ImGui::Text(" ");
-
     //====================EFFECTS====================//
     ImGui::Text("Effects");
 
@@ -114,6 +108,21 @@ void draw_gui(GLFWwindow* window)
     ImGui::RadioButton("Chromatic Aberration", &scene::mode, 1);
     ImGui::RadioButton("Bloom", &scene::mode, 2);
     ImGui::RadioButton("Motion Blur", &scene::mode, 5);
+
+    //ImGui::Text("Adjustments");
+    //ImGui::SliderFloat("Aberration Intensity", &scene::mode, 1);
+    ImGui::Text(" ");
+    ImGui::SliderFloat("R Shift", &r_var, -0.025, 0.025);
+    ImGui::SliderFloat("G Shift", &g_var, -0.05, 0.05);
+    ImGui::SliderFloat("B Shift", &b_var, -0.05, 0.05);
+
+    ImGui::Text(" ");
+    ImGui::SliderFloat("Focal Shift", &bloom_var, 0.5f, 2.5f);
+    //ImGui::SliderFloat("Motion Blur Length", &scene::mode, 5);
+
+    ImGui::Text(" ");
+    ImGui::SliderFloat("X Pos", &xPos_var, -1.0f, 1.0f);
+    ImGui::SliderFloat("Motion Blur Length", &motion_var, 10.0f, 50.0f);
 
     ImGui::Text(" ");
     ImGui::Text("Extras");
@@ -247,6 +256,36 @@ void idle()
     if (crystal_loc != -1)
     {
         glUniform1f(crystal_loc, crystal_var);
+    }
+
+    int bloom_loc = glGetUniformLocation(scene::shader, "bloomFac");
+    if (bloom_loc != -1)
+    {
+        glUniform1f(bloom_loc, bloom_var);
+    }
+
+    int r_loc = glGetUniformLocation(scene::shader, "gShift");
+    if (r_loc != -1)
+    {
+        glUniform1f(r_loc, r_var);
+    }
+
+    int g_loc = glGetUniformLocation(scene::shader, "bShift");
+    if (g_loc != -1)
+    {
+        glUniform1f(g_loc, g_var);
+    }
+
+    int b_loc = glGetUniformLocation(scene::shader, "rShift");
+    if (b_loc != -1)
+    {
+        glUniform1f(b_loc, b_var);
+    }
+
+    int motion_loc = glGetUniformLocation(scene::shader, "motion_intense");
+    if (motion_loc != -1)
+    {
+        glUniform1f(motion_loc, motion_var);
     }
 
 }

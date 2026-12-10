@@ -3,6 +3,11 @@
 //uniform samplerCube skybox_tex;
 
 uniform float crystal;
+uniform float bloomFac;
+uniform float rShift;
+uniform float gShift;
+uniform float bShift;
+uniform float motion_intense;
 
 layout(binding = 0) uniform sampler2D null_tex;
 layout(binding = 1) uniform sampler2D fbo_tex;
@@ -40,9 +45,9 @@ vec4 chromatic()
 {
    
    vec4 c = vec4(1.0);
-   c.r = texture(fbo_tex, inData.tex_coord + vec2(0.01*fract(inData.tex_coord.y), 0.0)).r;
-   c.g = texture(fbo_tex, inData.tex_coord + vec2(0.0, 0.0)).g;
-   c.b = texture(fbo_tex, inData.tex_coord + vec2(-0.001, 0.01)).b;
+   c.r = texture(fbo_tex, inData.tex_coord + vec2(rShift*fract(inData.tex_coord.y), 0.0)).r;
+   c.g = texture(fbo_tex, inData.tex_coord + vec2(gShift, 0.0)).g;
+   c.b = texture(fbo_tex, inData.tex_coord + vec2(bShift, 0.01)).b;
 
    return c;
 
@@ -73,8 +78,8 @@ vec4 bloom()
 
 	for(int i = 1; i < 5; ++i)
 	{
-		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 1.5, 0.0)).rgb * weight[i] * glowFac;
-		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 1.25, 0.0)).rgb * weight[i];
+		blur += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * bloomFac, 0.0)).rgb * weight[i] * glowFac;
+		blur += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * bloomFac, 0.0)).rgb * weight[i];
 	}
 
 	b = vec4(blur, 1.0);
@@ -86,7 +91,6 @@ vec4 motion()
 	vec4 m = vec4(0.0);
 	vec3 frames = vec3(0.0);
 	vec3 mesh = texture(fbo_tex, inData.tex_coord).rgb;
-	int intensity = 30;
 	int numFrames = 10;
 
 	float weight[10] = float[] (0.2, 0.2, 0.12, 0.054, 0.016, 0.014, 0.01,  0.008, 0.005, 0.002);
@@ -102,7 +106,7 @@ vec4 motion()
 
 		for(int i = 1; i < numFrames; ++i)
 		{
-			frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+			frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * motion_intense, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 		}
 
 		last = 0;
@@ -116,7 +120,7 @@ vec4 motion()
 	{
 		for(int i = 1; i < numFrames; ++i)
 		{
-			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * motion_intense, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 		}
 
 		last = 1;
@@ -141,7 +145,7 @@ vec4 motion()
 		{
 			for(int i = numFrames; i < 0; --i)
 			{
-				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * motion_intense, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 				frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 			}
 		}
@@ -150,7 +154,7 @@ vec4 motion()
 		{  	
 			for(int i = numFrames; i < 0; --i)
 			{
-				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * motion_intense, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 				frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 			}
 		}

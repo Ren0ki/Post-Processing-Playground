@@ -17,6 +17,11 @@ extern float scale = 1.0f;
 extern float vpWidth = 1024;
 extern float vpHeight = 512;
 extern float crystal_var = 0.25f;
+extern float bloom_var = 1.5f;
+extern float b_var = 0.01f;
+extern float g_var = -0.001f;
+extern  float r_var = 0.0f;
+extern float motion_var = 30.0f;
 
 
 //STATIC FLOATS
