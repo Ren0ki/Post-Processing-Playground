@@ -5,10 +5,10 @@ C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(1
       C:\Users\conta\Downloads\CGT52000\include\GLFW\glfw3.h(123,11):
       see previous definition of 'APIENTRY'
   
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(105,21): warning C4553: '==': result of expression not used; did you intend '='?
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(412,25): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(461,47): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
-C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(462,48): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(102,21): warning C4553: '==': result of expression not used; did you intend '='?
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(408,25): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(457,47): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
+C:\Users\conta\Downloads\CGT52000\Final Project\FinalProject.cpp(458,48): warning C4244: '+=': conversion from 'double' to 'float', possible loss of data
   finalproject.vcxproj -> C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   C:\Users\conta\Downloads\CGT52000\x64\Debug\FinalProject.exe
   1 File(s) copied

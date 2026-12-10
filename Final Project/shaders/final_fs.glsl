@@ -105,6 +105,9 @@ vec4 motion()
 
 		last = 0;
 
+		float fade = 0.5;
+		frames = mix(frames, mesh, fade);
+
 	}
 
 	else if (sign == 1)
@@ -115,6 +118,9 @@ vec4 motion()
 		}
 
 		last = 1;
+
+				float fade = 0.005;
+		frames = mix(frames, mesh, fade);
 
 	}
 
@@ -147,8 +153,6 @@ vec4 motion()
 			}
 		}
 
-		float fade = 0.005;
-		frames = mix(frames, mesh, fade);
 
 	}
 

@@ -22,14 +22,11 @@
 #include "Common.h"
 #include "Structs.h"
 #include "Namespaces.h"
-#include <chrono>
-#include <thread>
+
 
 //Mini audio
 
 using namespace std;
-using namespace std::this_thread;
-using namespace std::chrono; 
 
 
 void draw_gui(GLFWwindow* window)
@@ -389,7 +386,6 @@ int main(void)
     float lastDir = 0;
     float currDir = 0;
 
-    static auto startClock = steady_clock::now();
     static bool started = false;
 
     //==================== WHILE OPEN ====================//
@@ -431,11 +427,11 @@ int main(void)
         {
             if (!started)
             {
-                startClock = steady_clock::now();
+                deltaTime = 0;
                 started = true;
             }
             
-            if (steady_clock::now() - startClock >= milliseconds(50))
+            if (deltaTime >= 0.1)
             {
                 glUniform1i(UniformLocs::sign, 2);
             }
