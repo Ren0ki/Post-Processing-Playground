@@ -22,12 +22,14 @@
 #include "Common.h"
 #include "Structs.h"
 #include "Namespaces.h"
-#include "miniaudio.h"
-#include "Sound.h"
+#include <chrono>
+#include <thread>
 
 //Mini audio
 
 using namespace std;
+using namespace std::this_thread;
+using namespace std::chrono; 
 
 
 void draw_gui(GLFWwindow* window)
@@ -64,6 +66,8 @@ void draw_gui(GLFWwindow* window)
     {
         angle = 0.0f;
         xPos_var = 0.001f;
+        yPos_var = -0.25f;
+        isGrav = false;
     }
     ImGui::Text(" ");
 
@@ -92,8 +96,15 @@ void draw_gui(GLFWwindow* window)
 
     static bool grav = true;
 
-    ImGui::RadioButton("Gravity", &scene::mode, 6);
- 
+    ImGui::RadioButton("Enable Gravity", &scene::mode, 6);
+
+    if (ImGui::RadioButton("Disable Gravity", &scene::mode, 0))
+    {
+        yPos_var = -0.25f;
+        isGrav = false;
+        scene::mode == 0;
+    }
+
     if (ImGui::RadioButton("Disable Music", &scene::mode, 7))
     {
         PlaySound(NULL, 0, 0);
@@ -117,8 +128,20 @@ void display(GLFWwindow* window)
     glUseProgram(scene::shader);
 
     //====================MVP====================//
+
+    float r;
+
+    if (autoFlag)
+    {
+        r = autoAngle;
+    }
+    else
+    {
+        r = angle;
+
+    }
     M = glm::translate(trans, glm::vec3(xPos_var, yPos_var, 0.0)) *
-        glm::rotate(angle, glm::vec3(0.0f, 1.0f, 0.0f)) *
+        glm::rotate(r, glm::vec3(0.0f, 1.0f, 0.0f)) *
         glm::scale(glm::vec3(scene::mesh.mScaleFactor, scene::mesh.mScaleFactor, scene::mesh.mScaleFactor) * scale);
     V = glm::lookAt(glm::vec3(xCamPos_var, 0.0f, 1.0f), glm::vec3(0.0f, yCamPos_var, 0.0f), glm::vec3(0.0f, 1.0f, zCamPos_var));
     P = glm::perspective(glm::radians(90.0f), (vpWidth / vpHeight), 0.1f, 25.0f);
@@ -316,50 +339,6 @@ void init()
     glBindBuffer(GL_UNIFORM_BUFFER, 0);
 }
 
-void framebuffer_size_callback(GLFWwindow* window, int width, int height)
-{
-    glViewport(0, 0, width, height);
-
-    float desired = 2.0f;
-    vpWidth = width;
-    vpHeight = height;
-    int vpX = 0;
-    int vpY = 0;
-
-    float requiredHeight = width * (1.0f / desired);
-
-    if (requiredHeight > height)
-    {
-        float requiredWidth = height * desired;
-        if (requiredHeight > width) {
-            cout << "ERROR!" << endl;
-        }
-        else
-        {
-            vpWidth = static_cast<int>(requiredWidth);
-            vpHeight = height;
-            float widthDiff = width - vpWidth;
-            vpX = static_cast<int>(widthDiff / 2.0f);
-            vpY = 0;
-        }
-    }
-    else {
-        vpWidth = width;
-        vpHeight = static_cast<int>(requiredHeight);
-        float heightDiff = height - vpHeight;
-        vpX = 0;
-        vpY = static_cast<int>(heightDiff / 2.0f);
-    }
-
-    window::size[0] = vpWidth;
-
-    window::size[1] = vpHeight;
-
-    window::size[1] += window::size[1] / 6;
-
-    glViewport(vpX, vpY, vpWidth, vpHeight);
-}
-
 void mouse_cursor(GLFWwindow* window, double x, double y)
 {
     //std::cout << "cursor pos: " << x << ", " << y << std::endl;
@@ -388,7 +367,6 @@ int main(void)
 
     //==================== CALLBACKS ====================//
     glfwSetKeyCallback(window, keyboard);
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
     glfwMakeContextCurrent(window);
     glfwSetCursorPosCallback(window, mouse_cursor);
 
@@ -410,7 +388,9 @@ int main(void)
     float deltaPos = 0;
     float lastDir = 0;
     float currDir = 0;
- 
+
+    static auto startClock = steady_clock::now();
+    static bool started = false;
 
     //==================== WHILE OPEN ====================//
     while (!glfwWindowShouldClose(window))
@@ -424,15 +404,12 @@ int main(void)
         if (!autoFlag)
         {
             angle = angle;
+            autoAngle = 0;
         }
-        else
-        {
-            angle = currTime;
-            if (deltaTime >= glm::pi<float>() * 2)
-            {
-                angle = 0; //This doesnt work bc currTime never resets
-                deltaTime = 0;
-            }
+        else if (autoFlag)
+        {   
+
+            autoAngle = currTime;
         }
 
         //==================== POS LOOP ====================//
@@ -442,16 +419,28 @@ int main(void)
 
         if (deltaPos < 0)
         {
+            started = false;
             glUniform1i(UniformLocs::sign, 0);
         }
         else if (deltaPos > 0)
         {
+            started = false;
             glUniform1i(UniformLocs::sign, 1);
         }
         else
         {
-            glUniform1i(UniformLocs::sign, 2);
+            if (!started)
+            {
+                startClock = steady_clock::now();
+                started = true;
+            }
+            
+            if (steady_clock::now() - startClock >= milliseconds(50))
+            {
+                glUniform1i(UniformLocs::sign, 2);
+            }
         }
+
 
         lastPos = currPos;
 
@@ -459,11 +448,18 @@ int main(void)
 
         if (scene::mode == 6)
         {
-            if (yPos_var <= 5.0f)
+            if (!isGrav)
             {
-                vy += gravity * deltaTime / 150;
-                cout << deltaTime << endl;
-                yPos_var += vy * deltaTime / 150;
+                deltaTime = 0;
+                isGrav = true;
+                vy = 0;
+                cout << "DELTA TIME!" << deltaTime << endl;
+            }
+            else if (yPos_var <= 5.0f)
+            {
+              
+                    vy += gravity * deltaTime / 150;
+                    yPos_var += vy * deltaTime / 150;
                 
             }
         }

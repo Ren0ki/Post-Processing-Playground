@@ -84,6 +84,7 @@ namespace UniformLocs
     int PV = 5;
     int skybox_tex = 6;
     int eye_w = 7;
+    float deltaTime = 8;
 }
 
 namespace Uniforms

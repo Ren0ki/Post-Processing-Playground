@@ -83,20 +83,24 @@ vec4 motion()
 {
 	vec4 m = vec4(0.0);
 	vec3 frames = vec3(0.0);
+	vec3 mesh = texture(fbo_tex, inData.tex_coord).rgb;
+	int intensity = 30;
+	int numFrames = 10;
 
-	float weight[5] = float[] (0.2, 0.2, 0.12, 0.054, 0.016);
+	float weight[10] = float[] (0.2, 0.2, 0.12, 0.054, 0.016, 0.014, 0.01,  0.008, 0.005, 0.002);
 	vec2 tex_offset = 1.0 / textureSize(fbo_tex, 0);
 	frames = texture(fbo_tex, inData.tex_coord).rgb * weight[0];
-	float glowFac = 2.0f;
+	float glowFac = 3.75f;
+	int glowDamp = 2;
 
 	int last;
 
 	if(sign == 0)
 	{
 
-		for(int i = 1; i < 5; ++i)
+		for(int i = 1; i < numFrames; ++i)
 		{
-			frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+			frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 		}
 
 		last = 0;
@@ -105,9 +109,9 @@ vec4 motion()
 
 	else if (sign == 1)
 	{
-		for(int i = 1; i < 5; ++i)
+		for(int i = 1; i < numFrames; ++i)
 		{
-			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
+			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 		}
 
 		last = 1;
@@ -117,9 +121,9 @@ vec4 motion()
 	else if(sign != 0 && sign != 1)
 	{
 	
-		for(int i = 1; i < 5; ++i)
+		for(int i = 1; i < numFrames; ++i)
 		{
-			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
+			frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac / 2;
 		}
 	}
 
@@ -127,21 +131,25 @@ vec4 motion()
 	{
 		if(last == 0)
 		{
-			for(int i = 5; i < 0; --i)
+			for(int i = numFrames; i < 0; --i)
 			{
-				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
-				frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
+				frames -= texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+				frames += texture(fbo_tex, inData.tex_coord - vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 			}
 		}
 
 		else
 		{  	
-			for(int i = 5; i < 0; --i)
+			for(int i = numFrames; i < 0; --i)
 			{
-				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * 50, 0.0)).rgb * weight[i] * glowFac;
-				frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac;
+				frames -= texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x * i * intensity, 0.0)).rgb * weight[i] * glowFac / glowDamp;
+				frames += texture(fbo_tex, inData.tex_coord + vec2(tex_offset.x, 0.0)).rgb * weight[i] * glowFac / glowDamp;
 			}
 		}
+
+		float fade = 0.005;
+		frames = mix(frames, mesh, fade);
+
 	}
 
 	m = vec4(frames, 1.0);
@@ -208,7 +216,6 @@ void main(void)
 			}
 		}
 }
-
 
 
 

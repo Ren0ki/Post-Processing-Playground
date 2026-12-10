@@ -9,6 +9,7 @@ extern int autoFlag = 0;
 //FLOATS
 extern float aspect;
 extern float angle = 0.0f;
+extern float autoAngle = 0.0f;
 extern float xPos_var = 0.001f;
 extern float yPos_var = -0.25f;
 extern float zPos_var = 0.001f;
@@ -50,6 +51,7 @@ extern bool depth = false;
 extern bool noise = false;
 extern bool bloom = false;
 extern bool disabled = false;
+extern bool isGrav = false;
 
 //GRAVITY
 float gravity = -0.98f;
