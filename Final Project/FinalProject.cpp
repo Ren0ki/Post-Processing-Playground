@@ -113,9 +113,9 @@ void draw_gui(GLFWwindow* window)
     ImGui::Text(" ");
 
     ImGui::Text("Adjustments");
-    ImGui::SliderFloat("R Shift", &r_var, -0.025, 0.025);
-    ImGui::SliderFloat("G Shift", &g_var, -0.05, 0.05);
-    ImGui::SliderFloat("B Shift", &b_var, -0.05, 0.05);
+    ImGui::SliderFloat("C Shift", &b_var, -0.05, 0.05);
+    ImGui::SliderFloat("M Shift", &r_var, -0.025, 0.025);
+    ImGui::SliderFloat("Y Shift", &g_var, -0.05, 0.05);
 
     ImGui::Text(" ");
     ImGui::SliderFloat("Focal Shift", &bloom_var, 0.5f, 2.5f);
@@ -432,9 +432,6 @@ int main(void)
     glfwSetCursorPosCallback(window, mouse_cursor);
 
     sound();
-
-    //==================== SFX ====================//
-    //sound();
 
     //==================== INIT ====================//
     init();
